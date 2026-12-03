@@ -2758,6 +2758,14 @@ body.tab-hidden .skills-marquee-track {
   border-color: #fff;
   box-shadow: 0 0 10px rgba(255,255,255,0.2);
 }
+.contact-layout input:-webkit-autofill,
+.contact-layout input:-webkit-autofill:hover,
+.contact-layout input:-webkit-autofill:focus,
+.contact-layout textarea:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 1000px #1e2330 inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
 .contact-layout textarea { height: 140px; resize: vertical; }
 .honeypot-field {
   position: absolute;

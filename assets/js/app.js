@@ -1376,7 +1376,7 @@ function contactPage(){
     </section>
     <section class="contact-layout">
       <form id="contact-form" class="reveal" style="--reveal-delay:0ms">
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honeypot-field" aria-hidden="true">
+        <input type="checkbox" name="botcheck" tabindex="-1" class="honeypot-field" aria-hidden="true">
         <div class="field-row">
           <label>Name<input required name="name" autocomplete="name" placeholder="Your name"></label>
           <label>Email<input required type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
@@ -2872,7 +2872,7 @@ function setup(){
     openCertModal(files.niitLetter, 'NASTP Institute of Information Technology · Admission Offer Letter', 'BS Computer Science · Session Fall 2025 · Air University Constituent College');
   }
 
-  // Contact Form with FormSubmit AJAX & verified JSON response
+  // Contact Form with Web3Forms FormData POST, timeout & verified JSON response
   $('#contact-form')?.addEventListener('submit', async e => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -2885,7 +2885,7 @@ function setup(){
     const type = String(d.get('type') || 'Portfolio inquiry').trim();
     const message = String(d.get('message') || '').trim();
 
-    if (String(d.get('_honey') || '').trim()) {
+    if (d.get('botcheck')) {
       form.reset();
       return;
     }
@@ -2910,24 +2910,27 @@ function setup(){
       iconify(submitBtn);
     }
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
-      const res = await fetch('https://formsubmit.co/ajax/abdullahzafar.codes@gmail.com', {
+      const payload = new FormData();
+      payload.append('access_key', '2764364c-e9f7-490c-b3bb-1e99b3a3b1aa');
+      payload.append('name', name);
+      payload.append('email', email);
+      payload.append('topic', type);
+      payload.append('subject', `${type} from ${name} (Portfolio)`);
+      payload.append('from_name', `${name} via Portfolio`);
+      payload.append('replyto', email);
+      payload.append('message', message);
+
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          topic: type,
-          _subject: `${type} from ${name} (Portfolio)`,
-          _replyto: email,
-          _template: 'table',
-          _captcha: 'false',
-          message
-        })
+        body: payload,
+        signal: controller.signal
       });
       const data = await res.json().catch(() => ({}));
-      const ok = res.ok && (data.success === true || data.success === 'true');
-      if (!ok) {
+      if (!res.ok || data.success !== true) {
         throw new Error(data.message || 'Submission failed');
       }
       form.reset();
@@ -2949,6 +2952,7 @@ function setup(){
         location.href = mailtoUrl;
       }, 500);
     } finally {
+      clearTimeout(timeoutId);
       if (submitBtn) {
         submitBtn.innerHTML = origHtml;
         submitBtn.disabled = false;
