@@ -1,21 +1,14 @@
-const CACHE_NAME = 'az-portfolio-v35';
+﻿const CACHE_NAME = 'az-portfolio-v42';
 const PRECACHE_URLS = [
   './',
   'index.html',
   'manifest.json',
-  'assets/css/styles.css',
-  'assets/js/app.js',
-  'assets/vendor/lucide.min.js',
-  'assets/icons/logo.PNG',
+  'assets/css/styles.css?v=42',
+  'assets/js/app.js?v=42',
+  'assets/vendor/lucide-subset.min.js?v=42',
+  'assets/icons/logo.webp?v=42',
   'assets/brand/az-mark.svg',
-  'assets/audio/netflix-sound.mp3',
-  'assets/documents/Abdullah-Zafar-Resume.pdf',
-  'assets/images/certificates/spiral-lab-cert.png',
-  'assets/images/certificates/bricklix-cert.jpg',
-  'assets/images/certificates/niit-letter.png',
-  'assets/images/projects/collabboard.png',
-  'assets/images/projects/VIDEO%20FOR%20EXPERIENCE%20BACKGROUND.webm',
-  'assets/images/projects/BACKGROUND%20VIDEO%20FOR%20BLOGS.webm'
+  'assets/images/projects/voice-hero.webp?v=42'
 ];
 
 self.addEventListener('install', event => {
