@@ -1,15 +1,18 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#e50914">
-  <meta name="description" content="Page not found — Abdullah Zafar Portfolio.">
-  <title>Lost your way? — Abdullah Zafar</title>
+  <meta name="description" content="Page not found â€” Abdullah Zafar Portfolio.">
+  <title>Lost your way? â€” Abdullah Zafar</title>
   <link rel="icon" href="assets/icons/logo.PNG">
   <link rel="apple-touch-icon" href="assets/icons/logo.PNG">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="assets/css/styles.css?v=35">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@800;900&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css?v=42">
   <style>
     .error-page-wrapper {
       min-height: 100vh;
@@ -155,11 +158,13 @@
     </footer>
   </div>
 
-  <script src="assets/vendor/lucide.min.js"></script>
+  <script defer src="assets/vendor/lucide-subset.min.js?v=42"></script>
   <script>
-    if (window.lucide) {
-      window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
-    }
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.lucide) {
+        window.lucide.createIcons({ attrs: { 'stroke-width': 2 } });
+      }
+    });
   </script>
 </body>
 </html>
