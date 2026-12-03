@@ -1376,6 +1376,7 @@ function contactPage(){
     </section>
     <section class="contact-layout">
       <form id="contact-form" class="reveal" style="--reveal-delay:0ms">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honeypot-field" aria-hidden="true">
         <div class="field-row">
           <label>Name<input required name="name" autocomplete="name" placeholder="Your name"></label>
           <label>Email<input required type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
@@ -1392,16 +1393,17 @@ function contactPage(){
           <textarea required name="message" placeholder="Tell me what you're building..."></textarea>
         </label>
         <button class="play-btn" type="submit"><i data-lucide="send"></i> Send Message</button>
-        <small>Transmits directly to Abdullah's inbox with instant confirmation.</small>
+        <p class="form-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+        <small>Sends directly to abdullahzafar.codes@gmail.com with instant confirmation.</small>
       </form>
       <aside class="reveal" style="--reveal-delay:80ms">
         <h2>More ways to connect</h2>
-        <a target="_blank" href="${links.linkedin}">
+        <a target="_blank" rel="noopener noreferrer" href="${links.linkedin}">
           <i data-lucide="linkedin"></i>
           <span><b>LinkedIn</b>in/abdullahz-dev</span>
           <i data-lucide="arrow-up-right"></i>
         </a>
-        <a target="_blank" href="${links.github}">
+        <a target="_blank" rel="noopener noreferrer" href="${links.github}">
           <i data-lucide="github"></i>
           <span><b>GitHub</b>Abdullah-Zafarr</span>
           <i data-lucide="arrow-up-right"></i>
@@ -2601,11 +2603,24 @@ function setup(){
   });
 
   // 1-Click Copy Email on Contact Page
-  const copyEmailHandler = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText('abdullahzafar.codes@gmail.com').then(() => {
-        showToast('Email address copied to clipboard!');
-      }).catch(() => {});
+  const copyEmailHandler = async () => {
+    const email = 'abdullahzafar.codes@gmail.com';
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('Email address copied to clipboard!');
+    } catch {
+      showToast(`Copy failed — use ${email}`);
     }
   };
   $('#copy-email-btn')?.addEventListener('click', copyEmailHandler);
@@ -2857,43 +2872,82 @@ function setup(){
     openCertModal(files.niitLetter, 'NASTP Institute of Information Technology · Admission Offer Letter', 'BS Computer Science · Session Fall 2025 · Air University Constituent College');
   }
 
-  // Contact Form with async submission & toast feedback
+  // Contact Form with FormSubmit AJAX & verified JSON response
   $('#contact-form')?.addEventListener('submit', async e => {
     e.preventDefault();
     const form = e.currentTarget;
     const submitBtn = form.querySelector('button[type="submit"]');
-    const origHtml = submitBtn ? submitBtn.innerHTML : 'Send Transmission';
+    const statusEl = $('#contact-status', form);
+    const origHtml = submitBtn ? submitBtn.innerHTML : 'Send Message';
     const d = new FormData(form);
+    const name = String(d.get('name') || '').trim();
+    const email = String(d.get('email') || '').trim();
+    const type = String(d.get('type') || 'Portfolio inquiry').trim();
+    const message = String(d.get('message') || '').trim();
+
+    if (String(d.get('_honey') || '').trim()) {
+      form.reset();
+      return;
+    }
+
+    if (!name || !email || !message) {
+      if (statusEl) {
+        statusEl.textContent = 'Please fill in your name, email, and message.';
+        statusEl.className = 'form-status error';
+        statusEl.hidden = false;
+      }
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.hidden = true;
+      statusEl.className = 'form-status';
+    }
 
     if (submitBtn) {
-      submitBtn.innerHTML = `<i data-lucide="loader-2" class="spin"></i> Transmitting...`;
+      submitBtn.innerHTML = `<i data-lucide="loader-2" class="spin"></i> Sending...`;
       submitBtn.disabled = true;
       iconify(submitBtn);
     }
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch('https://formsubmit.co/ajax/abdullahzafar.codes@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          access_key: 'e015d862-c1e1-4560-bf64-32530188ef39',
-          name: d.get('name'),
-          email: d.get('email'),
-          subject: `${d.get('type') || 'Message'} from ${d.get('name')} (Portfolio)`,
-          message: d.get('message')
+          name,
+          email,
+          topic: type,
+          _subject: `${type} from ${name} (Portfolio)`,
+          _replyto: email,
+          _template: 'table',
+          _captcha: 'false',
+          message
         })
       });
-      if (res.ok) {
-        form.reset();
-        showToast('Transmission Received · Thanks for reaching out!');
-      } else {
-        throw new Error('Fallback required');
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === true || data.success === 'true');
+      if (!ok) {
+        throw new Error(data.message || 'Submission failed');
       }
+      form.reset();
+      if (statusEl) {
+        statusEl.textContent = 'Message sent. Thanks for reaching out — I will reply soon.';
+        statusEl.className = 'form-status success';
+        statusEl.hidden = false;
+      }
+      showToast('Message sent! Thanks for reaching out.');
     } catch {
-      showToast('Opening Mail Client · Transmitting message...');
+      const mailtoUrl = `mailto:abdullahzafar.codes@gmail.com?subject=${encodeURIComponent(`${type} — ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+      if (statusEl) {
+        statusEl.innerHTML = `Could not send automatically. Opening your mail app — or email <a href="${mailtoUrl}">abdullahzafar.codes@gmail.com</a>.`;
+        statusEl.className = 'form-status error';
+        statusEl.hidden = false;
+      }
+      showToast('Opening mail client to send message...');
       setTimeout(() => {
-        location.href = `mailto:abdullahzafar.codes@gmail.com?subject=${encodeURIComponent(`${d.get('type')} — ${d.get('name')}`)}&body=${encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\n\n${d.get('message')}`)}`;
-      }, 400);
+        location.href = mailtoUrl;
+      }, 500);
     } finally {
       if (submitBtn) {
         submitBtn.innerHTML = origHtml;

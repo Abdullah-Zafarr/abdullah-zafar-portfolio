@@ -2759,6 +2759,35 @@ body.tab-hidden .skills-marquee-track {
   box-shadow: 0 0 10px rgba(255,255,255,0.2);
 }
 .contact-layout textarea { height: 140px; resize: vertical; }
+.honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.form-status {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.form-status.success {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #86efac;
+}
+.form-status.error {
+  background: rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(229, 9, 20, 0.35);
+  color: #fca5a5;
+}
+.form-status a {
+  color: #fff;
+  text-decoration: underline;
+}
 .contact-layout form small { display: block; color: #64748b; margin-top: 16px; }
 .contact-layout aside h2 { margin-top: 0; font-size: 1.4rem; }
 .contact-layout aside > a,
