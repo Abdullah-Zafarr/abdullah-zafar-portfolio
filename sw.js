@@ -1,14 +1,14 @@
-﻿const CACHE_NAME = 'az-portfolio-v42';
+const CACHE_NAME = 'az-portfolio-v43';
 const PRECACHE_URLS = [
   './',
   'index.html',
   'manifest.json',
-  'assets/css/styles.css?v=42',
-  'assets/js/app.js?v=42',
-  'assets/vendor/lucide-subset.min.js?v=42',
-  'assets/icons/logo.webp?v=42',
+  'assets/css/styles.css?v=43',
+  'assets/js/app.js?v=43',
+  'assets/vendor/lucide-subset.min.js?v=43',
+  'assets/icons/logo.webp?v=43',
   'assets/brand/az-mark.svg',
-  'assets/images/projects/voice-hero.webp?v=42'
+  'assets/images/projects/voice-hero.webp?v=43'
 ];
 
 self.addEventListener('install', event => {
