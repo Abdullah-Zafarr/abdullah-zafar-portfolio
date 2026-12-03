@@ -1,6 +1,6 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const iconify = () => window.lucide?.createIcons({attrs:{'stroke-width':2}});
+const iconify = (root = document) => window.lucide?.createIcons({ attrs: { 'stroke-width': 2 }, root });
 
 const links = {
   github:'https://github.com/Abdullah-Zafarr',
@@ -17,9 +17,9 @@ const routes = {
   contact:'contact/'
 };
 const files = {
-  logo:'assets/icons/logo.PNG',
+  logo:'assets/icons/logo.webp?v=41',
   resume:'assets/documents/Abdullah-Zafar-Resume.pdf?v=2',
-  portrait:'assets/images/profile/abdullah-zafar.jfif',
+  portrait:'assets/images/profile/abdullah-zafar.webp?v=41',
   spiralCert:'assets/images/certificates/spiral-lab-cert.png',
   bricklixCert:'assets/images/certificates/bricklix-cert.jpg',
   niitLetter:'assets/images/certificates/niit-letter.png'
@@ -34,10 +34,10 @@ const clearParam = key => {
 };
 
 const profileMemes = {
-  Recruiter: 'assets/images/profile/recruiter-meme.png',
-  Client: 'assets/images/profile/client-meme.png',
-  Developer: 'assets/images/profile/developer-meme.png',
-  Explorer: 'assets/images/profile/explorer-meme.png'
+  Recruiter: 'assets/images/profile/recruiter-meme.webp?v=41',
+  Client: 'assets/images/profile/client-meme.webp?v=41',
+  Developer: 'assets/images/profile/developer-meme.webp?v=41',
+  Explorer: 'assets/images/profile/explorer-meme.webp?v=41'
 };
 
 const projects = [
@@ -45,7 +45,7 @@ const projects = [
    id:'voice',
    title:'Production-Grade Voice Agent',
    short:'Voice AI',
-   image:'assets/images/projects/voice-ui.png?v=5',
+   image:'assets/images/projects/voice-ui.webp?v=41',
    rank:'1',
    year:'2026',
    match:'98%',
@@ -53,15 +53,13 @@ const projects = [
    rating:'PG',
    desc:'A full-duplex conversational voice system with Twilio telephony, WebSocket audio, Deepgram STT, and sub-750ms Groq inference.',
    stack:['TypeScript','Twilio','Deepgram','Groq'],
-   repo:'https://github.com/Abdullah-Zafarr/Production_Grade_Voice_Agent',
-   teaserType:'waveform',
-   teaserTag:'LIVE TELEPHONY STREAM · 680MS LATENCY'
+   repo:'https://github.com/Abdullah-Zafarr/Production_Grade_Voice_Agent'
  },
  {
    id:'clinical',
    title:'Autonomous Clinical Reporter',
    short:'Clinical AI',
-    image:'assets/images/projects/clinical.png?v=7',
+   image:'assets/images/projects/clinical.webp?v=41',
    rank:'2',
    year:'2026',
    match:'96%',
@@ -72,15 +70,13 @@ const projects = [
    repo:'https://github.com/Abdullah-Zafarr/Autonomous-Clinical-Reporter',
    demo:'https://www.youtube.com/playlist?list=PLGJAsw1wY5LY',
    demoLabel:'Watch in Action',
-   demoIcon:'youtube',
-   teaserType:'scanner',
-   teaserTag:'DICOM SCAN PARSER · 99.4% VALIDATED'
+   demoIcon:'youtube'
  },
  {
    id:'analyst',
    title:'LLM Data Analyst',
    short:'DataMind AI',
-    image:'assets/images/projects/analyst.png?v=7',
+   image:'assets/images/projects/analyst.webp?v=41',
    rank:'3',
    year:'2026',
    match:'95%',
@@ -88,16 +84,30 @@ const projects = [
    rating:'PG',
    desc:'A conversational analyst that translates natural language into sandboxed Pandas execution with self-correcting debug loops.',
    stack:['Python','Pandas','Streamlit','Groq'],
-   repo:'https://github.com/Abdullah-Zafarr/LLM-Data-Analyst-Groq',
-   teaserType:'terminal',
-   teaserTag:'SANDBOXED REPL · SELF-CORRECTING FIX'
+   repo:'https://github.com/Abdullah-Zafarr/LLM-Data-Analyst-Groq'
+ },
+ {
+   id:'design-archive',
+   title:'Design Archive — 73 Web Design Studies',
+   short:'Design Archive',
+   image:'assets/images/projects/design-archive.webp?v=41',
+   rank:'4',
+   year:'2026',
+   match:'97%',
+   runtime:'73 builds',
+   rating:'PG',
+   genre:'Web Design & UI Systems',
+   desc:'A curated archive of 73 standalone HTML, CSS, and vanilla JS web design recreations built with 2 Quiet + 1 Loud color systems and editorial grids.',
+   stack:['HTML5','CSS3','JavaScript','UI/UX'],
+   repo:'https://github.com/Abdullah-Zafarr/Design-Archive',
+   hasCollection:true
  },
  {
    id:'collabboard',
    title:'CollabBoard — Real-Time Kanban Workspace',
    short:'CollabBoard',
-   image:'assets/images/projects/collabboard.png?v=1',
-   rank:'4',
+   image:'assets/images/projects/collabboard.webp?v=41',
+   rank:'5',
    year:'2026',
    match:'97%',
    runtime:'Live sync',
@@ -105,59 +115,133 @@ const projects = [
    desc:'A realtime collaborative Kanban workspace built with Next.js and Supabase, featuring shared workspaces, drag-and-drop tasks, and instant multi-user synchronization.',
    stack:['Next.js','Supabase','TypeScript','TailwindCSS'],
    repo:'https://github.com/Abdullah-Zafarr/collabboard-nextjs',
-   demo:'https://collabboard-nextjs.vercel.app',
-   teaserType:'kanban',
-   teaserTag:'REALTIME SYNC · SUPABASE WS'
+   demo:'https://collabboard-nextjs.vercel.app'
  },
  {
    id:'rag',
    title:'Native RAG Architecture',
    short:'Native RAG',
-   image:'assets/images/projects/rag.png?v=5',
-   rank:'5',
+   image:'assets/images/projects/rag.webp?v=41',
+   rank:'6',
    year:'2026',
    match:'94%',
    runtime:'42ms retrieval',
    rating:'PG',
    desc:'A production RAG engine built from scratch with OCR ingestion, vector-store purging, Groq streaming, and grounding telemetry.',
    stack:['Python','ChromaDB','OCR','Groq'],
-   repo:'https://github.com/Abdullah-Zafarr/Native-RAG-Architecture',
-   teaserType:'vectors',
-   teaserTag:'ZERO-FRAMEWORK RAG · CHROMADB TELEMETRY'
+   repo:'https://github.com/Abdullah-Zafarr/Native-RAG-Architecture'
  },
  {
    id:'multimodal',
    title:'Multimodal Agentic Workflow',
    short:'Agent Workflow',
-   image:'assets/images/projects/multimodal.png?v=5',
-   rank:'6',
+   image:'assets/images/projects/multimodal.webp?v=41',
+   rank:'7',
    year:'2026',
    match:'92%',
    runtime:'Multi-tool',
    rating:'PG',
    desc:'An agentic engine combining web search, audio extraction, Gemini Multimodal, cleanup, and dual CLI/Streamlit interfaces.',
    stack:['Python','Gemini','SerpAPI','Streamlit'],
-   repo:'https://github.com/Abdullah-Zafarr/Multimodal-Agentic-Workflow',
-   teaserType:'agents',
-   teaserTag:'MULTI-AGENT PIPELINE · GEMINI REASONING'
+   repo:'https://github.com/Abdullah-Zafarr/Multimodal-Agentic-Workflow'
  },
  {
    id:'memory',
    title:'Mem0 Graph Memory Engine',
    short:'Memory Engine',
-   image:'assets/images/projects/memory.png?v=5',
-   rank:'7',
+   image:'assets/images/projects/memory.webp?v=41',
+   rank:'8',
    year:'2026',
    match:'91%',
    runtime:'Long-term',
    rating:'PG',
    desc:'A persistent memory agent with multi-session facts, contradiction overrides, Qdrant storage, and context telemetry.',
    stack:['Python','Mem0','Qdrant','Agents'],
-   repo:'https://github.com/Abdullah-Zafarr/Mem0-Graph-Memory-Engine',
-   teaserType:'graph',
-   teaserTag:'GRAPH MEMORY OVERRIDES · QDRANT STORE'
+   repo:'https://github.com/Abdullah-Zafarr/Mem0-Graph-Memory-Engine'
  }
 ];
+
+const designArchiveStudies = [
+  ['Atelier 964','Air-Cooled Restomod Studio','sportscarstudio_obsidianblack+offwhite+mintgreen',['#040404','#F4F5F3','#84C6A9']],
+  ['VOGUE','Monochrome Editorial','fashioneditorial_skeletoncream+deepblack+pinegreen',['#FDFDFD','#060606','#016030']],
+  ['FORME','Architecture Studio','architecturestudio_persianblue+cream+amber',['#16284C','#EFE8DA','#FFB92E']],
+  ['Ventura','Strategy Firm','strategyfirm_voidblack+white+chromaticspectrum',['#050506','#F7F7F7','#FF1A00']],
+  ['Aspro Hotel','Kimolos','boutiquehotel_whitewash+olivegreen+bougainvilleapink',['#EBE7E2','#313607','#D9399C']],
+  ['KALDA','Glacier Expeditions','glaciertours_blackbasalt+bone+glacierblue',['#0B1013','#E8F3F6','#1BA6CD']],
+  ['FROMZER(O)','Interactive Web Studio','webstudio_obsidian+warmgold+crimsonred',['#070506','#F2D27A','#E33339']],
+  ['ATELIER RUO','Ceramics Studio','ceramicsstudio_rawclay+ironbrown+turquoise',['#D0BCAC','#461C0C','#269991']],
+  ['SIDE A SOCIETY','Vinyl Club','vinylclub_dustypurple+charcoal+gold',['#6B5B7B','#2B2B2E','#F2C14E']],
+  ['Vesper','Motion & Interaction Layer','motionlayer_obsidian+indigo+mint',['#030508','#5558E8','#52F2C8']],
+  ['OLTREMARE','Hand-Ground Pigments','pigmentshop_peachplaster+terracotta+ultramarine',['#E2C3B0','#712F16','#303EE0']],
+  ['SANGUINA','Tarocco Blood Orange Soda','sodabrand_bloodorange+cream+aqua',['#C62402','#F8EEDB','#1EF2F5']],
+  ['VELOUR','Hear Every Detail','earbuds_black+white+hotpink',['#020106','#F2EFEA','#FF2E8A']],
+  ['BASEMENT SEVEN','Jazz Cellar','jazzclub_creampaper+risoteal+fluorescentpink',['#F8DBC1','#1D646C','#EA4F88']],
+  ['BRAVEHOUSE','Bold Ideas','creativeagency_tangerine+black+cobaltblue',['#F96202','#141414','#2340FF']],
+  ['FluxEdit','AI Video Editor','videoeditor_midnightblack+electricblue+cantaloupeorange',['#02070A','#0297DE','#FC734D']],
+  ['HANARE','Kyoto Ryokan','ryokanhotel_stonegrey+deepindigo+vermilion',['#B8BECB','#142950','#E93D0D']],
+  ['ALTAVAL','Ski Resort','skiresort_babyblue+indigonavy+bumblebeeyellow',['#4DBEFF','#001F59','#FFF800']],
+  ['Fold','Dance House','dancehouse_deepteal+icewhite+magentapink',['#001B1E','#F6FBFE','#FF60B5']],
+  ['OFFSET OFFICE','Guilloché Press','printpress_newsprint+ultramarine+geranium',['#F0EBDA','#253FA4','#E94643']],
+  ['STRATA','Run On Layers','runningshoes_deepviolet+white+electriclime',['#3F066D','#F4F2F6','#C3F53A']],
+  ['Relay','Autonomous Workflow Handoffs','workflowautomation_obsidian+smokeglass+electriclime',['#090C08','#121810','#CCF646']],
+  ['LINNAEA','Butterfly House','butterflyhouse_oldpaper+deepumber+morphoblue',['#EBC99D','#411E04','#0B5CD5']],
+  ['KUURA','Lake Sauna & Ice Hole','lakesauna_bluesnow+frostwhite+amberlight',['#24497C','#DCE6F1','#FAA944']],
+  ['KOICHA','Uji Matcha','tearoom_deepplum+ricewhite+matchagreen',['#3D1219','#F7E9D7','#95CA41']],
+  ['AMARENA','Torino Gelateria','gelateria_butter+roast+morello',['#F2DA91','#402A27','#A2213A']],
+  ['CAPELINA','Positano Millinery','hatbrand_butteryellow+chocolate+cobalt',['#FDD77A','#421E0E','#0F41B5']],
+  ['HACKLE SUPPLY CO.','Fly Tying','flytying_damson+vellum+chartreuse',['#372436','#E9D9B6','#D7ED44']],
+  ['Yankee','Streetwear Capsule','streetwear_warmpaper+cobaltblue+hotpink',['#F1ECE5','#19346B','#FF4FA3']],
+  ['YUZU','Sparkling Citrus','sparklingbeverage_mandarinorange+forestgreen+crestyellow',['#FD550A','#015D47','#EDE8D8']],
+  ['Designova','Agency','designagency_obsidianblack+blazeorange+glacierblue',['#0C0C0A','#F15419','#77E7FE']],
+  ['VELLUTO','Made-to-Order Sofas','furnitureshop_lilac+deepplum+velvetgreen',['#C9BBD8','#3F0820','#52AE4C']],
+  ['Enormous Tunes','Nora En Pure','musiclabel_cobaltblue+snowwhite+signalred',['#2E61B4','#F2F4F7','#E1252C']],
+  ['NOCTURNE','After Dark Cultural Journal','culturaljournal_obsidianblack+cobaltblue+vermilionred',['#06090C','#0B0A3D','#F32629']],
+  ['MindVision','Neural Telemetry','neurotech_cloudywhite+galacticviolet+bubblegumpink',['#F0F0F4','#5B46FF','#F75CC0']],
+  ['Kinetic','Motion Studio','motionstudio_tangerineorange+white+acidlime',['#EE5001','#FFFFFF','#C8FD03']],
+  ['SOMA®','Digital Studio','creativeagency_deepplum+electricviolet+acidlime',['#221331','#7540F5','#D6FA4A']],
+  ['VETRERIA BRINA','Murano Glassworks','glassworks_rosemarble+oxblood+jadegreen',['#DCA997','#5C1310','#23B781']],
+  ['ORA GARDA','Sailing School','sailingschool_lakeblue+navy+sunyellow',['#80B4E3','#0D2143','#FEDF17']],
+  ['RITMO LISBOA','Ribbon Finals','rhythmicgymnastics_petrolblue+ivory+saffrongold',['#002D37','#FEF0DD','#F7A724']],
+  ['Visionary Intelligence','AI Consulting','aiconsulting_sealblue+navyblue+crimsonpink',['#DBF2FC','#072D59','#FD6E88']],
+  ['Citra','Sparkling Lemonade','lemonade_lemonyellow+charcoal+electriclavender',['#FCD425','#242426','#894DF9']],
+  ['CRUX','Climbing Rope','climbingrope_midnightblue+moonlightwhite+leafylemon',['#040915','#EEF0EB','#BBF600']],
+  ['VERDANÉ','Living Terrarium Studio','terrariumstudio_sagegreen+concretegrey+burntamber',['#9CAF88','#A7A7A7','#CC5500']],
+  ['Big Leaf Energy','Statement Plant Shop','plantshop_forest+cream+coral',['#2F4A3A','#F3EBDD','#FF7F5A']],
+  ['STRAND','Next-Gen Wearables','wearabletech_burgundy+warmcream+scarlet',['#59040E','#F6E5D4','#D61B24']],
+  ['Flowform','Performance Marketing','marketingagency_linencream+deepblack+psychedelicblue',['#FBF1E7','#040203','#002CFE']],
+  ['Modern Heritage','Autumn Collection','heritagefashion_ceruleanblue+warmivory+crimsonred',['#175A7B','#F7F4EE','#A81016']],
+  ['LUMEN AQUARIUM','Biolume Marine','aquarium_deepseablue+foamwhite+sunsetorange',['#012438','#DBF4FC','#F16F1B']],
+  ['ARC','Global Finance','fintech_flamingopink+plumpink+electricblue',['#FAC7E1','#A5467C','#004AFD']],
+  ['BASE CLUB','SocialFi','socialclub_redorange+snowywhite+yellowpunk',['#FD4000','#FAFAFA','#E0F354']],
+  ['Triana','Flamenco Festival','flamencofestival_deepteal+bone+magenta',['#012A23','#F9EFDB','#C12589']],
+  ['Yankees','Atelier Lookbook','fashionlookbook_softsand+mochagreen+watermelonpink',['#F0E5DB','#474329','#FC75B4']],
+  ['SWEET TAPE','Masking Tape Brand','stationerybrand_fieryorange+sunshineyellow+neonlime',['#F04400','#FFD91A','#D0F030']],
+  ['Rawables.','Graphics Vault','graphicassets_onyxblack+electricindigo+tropicalmint',['#01010D','#6331FB','#88F9C0']],
+  ['Pelmatech Tactile','Health Companion','healthcompanion_pearlwhite+deepplum+berrypink',['#EFEAEF','#2E071F','#E93E8A']],
+  ['Lunar Oasis','Desert Residences','realestate_powderblue+lavenderwhite+sunsetpeach',['#8DB9F0','#E9E8F8','#F5B69E']],
+  ['Crestline Golf','Sanctuary Club','golfclub_midnightteal+softpearl+neonlime',['#0B3048','#F2F0E9','#B9F12F']],
+  ['UPFLUENCE','Creator Growth','creatoragency_skyblue+cloudywhite+amberred',['#529BF5','#F5F6FA','#EE3F24']],
+  ['Recognito.','Web3 Validator & Security','web3security_obsidianblack+white+flameorange',['#050404','#F8F8F8','#FF5400']],
+  ['Monolith Studio','Featured Work','brandstudio_mintgreen+pureblack+vividred',['#39F0AE','#000000','#FF0000']],
+  ['BAREFOOT','Bali Surf Sandals','sandalbrand_navy+sand+tangerine',['#1B2A4A','#E8D8B9','#FF8C2B']],
+  ['Pelmatech','Health Companion','healthcompanion_royalpurple+white+sunglowgold',['#683EE8','#FFFFFF','#FECF2E']],
+  ['LUMORA','Illustration Studio','illustrationstudio_inkblack+warmivory+electricteal',['#031211','#E8E4D3','#00AEBB']],
+  ['BLUE BLOOM','Botanical Study','botanicalstudio_midnightnavy+cobaltblue+brightred',['#021861','#255DCE','#DE1110']],
+  ['IMPACT','Strategy Studio','creativestudio_deepgraphite+cloudwhite+sunshineyellow',['#1C1D20','#F2F4F1','#FFC928']],
+  ['Transform9+','Voice AI','voiceai_sapphireblue+oceanblue+neonjade',['#0B125E','#1C4FD8','#0AD08C']],
+  ['Fernhill','Garden Architecture','landscaping_forestgreen+warmsand+clay',['#1F3B2C','#ECE2CF','#C2643F']],
+  ['SILENT POWER','Architectural Acetate Eyewear','eyewearbrand_egyptianblue+stoneblue+scarletred',['#03203D','#639CC5','#EB2F33']],
+  ['FIELD / FORM','Landscape Studio','landscapefilm_charcoal+earthbrown+burntamber',['#090907','#6C5636','#B99D73']],
+  ['Ridgeline','Architectural Roofing','roofing_slatecharcoal+offwhite+safetyorange',['#2A2E35','#F4F1EA','#FF6B1A']],
+  ['.31 FOR 31','Horror Tape Archive','horrorarchive_jetblack+mossgreen+neonemerald',['#000000','#6D8F63','#39FF88']],
+  ['Northgate','Heating Engineering','heatingservice_deepnavy+white+clay',['#13213F','#FFFFFF','#C2643F']]
+];
+const ARCHIVE_THUMB_BASE = 'assets/images/design-archive/thumbs/';
+const ARCHIVE_FULL_BASE = 'assets/images/design-archive/full/';
+const ARCHIVE_REPO_BASE = 'https://github.com/Abdullah-Zafarr/Design-Archive/tree/main/';
+const ARCHIVE_BATCH_SIZE = 12;
+let archiveVisibleCount = 0;
+let activeLightboxIdx = -1;
 
 const notifications = [
   { title:'Spiral Lab Internship Completed', time:'Just now', desc:'Graduated intensive 3-month AI & Automation fellowship (Batch 3) with verified completion credential.', icon:'award' },
@@ -178,7 +262,7 @@ const articles = [
     tag: 'TELEPHONY & AUDIO',
     badge: 'FEATURED EDITORIAL',
     featured: true,
-    image: 'assets/images/projects/voice-ui.png',
+    image: 'assets/images/projects/voice-ui.webp?v=41',
     summary: 'A deep architectural breakdown on budgeting latency across Twilio WebSocket media streams, Deepgram Nova-2 STT, Groq Llama-3-70B streaming inference, and audio chunk pipelines.',
     repo: 'https://github.com/Abdullah-Zafarr/Production_Grade_Voice_Agent',
     stack: ['Twilio', 'WebSockets', 'Deepgram', 'Groq', 'TypeScript'],
@@ -223,7 +307,7 @@ ws.on('message', (data) => {
     tag: 'PRODUCTION RETRIEVAL',
     badge: 'ARCHITECTURE',
     featured: false,
-    image: 'assets/images/projects/rag.png',
+    image: 'assets/images/projects/rag.webp?v=41',
     summary: 'Heavy abstractions hide memory leaks, token waste, and debugging complexity. How we engineered a zero-framework RAG engine with OCR ingestion and vector purging.',
     repo: 'https://github.com/Abdullah-Zafarr/Native-RAG-Architecture',
     stack: ['Python', 'ChromaDB', 'OCR', 'Groq', 'FastAPI'],
@@ -269,7 +353,7 @@ def sync_document_collection(collection, doc_id: str, chunks: list[str]):
     tag: 'CLINICAL SYSTEMS',
     badge: 'HEALTHCARE AI',
     featured: false,
-    image: 'assets/images/projects/clinical.png?v=7',
+    image: 'assets/images/projects/clinical.webp?v=41',
     summary: 'Converting unconstrained ultrasound scans into 99.4% validated diagnostic reports using LangGraph deterministic state machines and Pydantic validation.',
     repo: 'https://github.com/Abdullah-Zafarr/Autonomous-Clinical-Reporter',
     stack: ['LangGraph', 'Gemini', 'Pydantic', 'FastAPI', 'DICOM'],
@@ -306,7 +390,7 @@ def sync_document_collection(collection, doc_id: str, chunks: list[str]):
     tag: 'COMPETITIVE PROGRAMMING',
     badge: 'ALGORITHMS',
     featured: false,
-    image: 'assets/images/projects/analyst.png?v=7',
+    image: 'assets/images/projects/analyst.webp?v=41',
     summary: 'How competitive programming principles—memory cache locality, branch prediction, and constant-factor optimization—directly elevate production backend engineering.',
     repo: 'https://codeforces.com/profile/rodrickkkk',
     stack: ['C++', 'Algorithms', 'Data Structures', 'Performance'],
@@ -349,7 +433,7 @@ struct SegTree {
     tag: 'GRAPH MEMORY',
     badge: 'PERSISTENCE',
     featured: false,
-    image: 'assets/images/projects/memory.png',
+    image: 'assets/images/projects/memory.webp?v=41',
     summary: 'Moving beyond simple vector similarity: building dynamic memory trees that resolve factual contradictions across multi-turn agent sessions using Mem0 and Qdrant.',
     repo: 'https://github.com/Abdullah-Zafarr/Mem0-Graph-Memory-Engine',
     stack: ['Mem0', 'Qdrant', 'Python', 'Vector DB'],
@@ -386,7 +470,7 @@ const profileConfigs = {
     secondaryBtn: { text:'View Career Episodes', icon:'history', href:routes.experience },
     maturity: 'HIRE 2026',
     topPicksTitle: `Today's Top Picks for Recruiters`,
-    pCardOrder: ['voice', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical', 'rag'],
+    pCardOrder: ['voice', 'design-archive', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical', 'rag'],
     railOrder: ['picks', 'continue', 'ranked', 'skills']
   },
   Developer: {
@@ -397,7 +481,7 @@ const profileConfigs = {
     secondaryBtn: { text:'Explore Architecture', icon:'code-xml', href:routes.projects },
     maturity: 'DEV 2026',
     topPicksTitle: `Trending in Open-Source & Architecture`,
-    pCardOrder: ['rag', 'voice', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical'],
+    pCardOrder: ['rag', 'design-archive', 'voice', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical'],
     railOrder: ['picks', 'ranked', 'skills', 'continue']
   },
   Client: {
@@ -408,7 +492,7 @@ const profileConfigs = {
     secondaryBtn: { text:'View Live Demos', icon:'external-link', href:routes.projects },
     maturity: 'PROD 2026',
     topPicksTitle: `Ready-to-Deploy Solutions & Demos`,
-    pCardOrder: ['collabboard', 'voice', 'analyst', 'multimodal', 'clinical', 'memory', 'rag'],
+    pCardOrder: ['collabboard', 'design-archive', 'voice', 'analyst', 'multimodal', 'clinical', 'memory', 'rag'],
     railOrder: ['picks', 'ranked', 'continue', 'skills']
   },
   Explorer: {
@@ -419,7 +503,7 @@ const profileConfigs = {
     secondaryBtn: { text:'More Info', icon:'circle-alert', href:routes.about },
     maturity: 'AI 2026',
     topPicksTitle: `Today's Top Picks for Explorer`,
-    pCardOrder: ['voice', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical', 'rag'],
+    pCardOrder: ['voice', 'design-archive', 'collabboard', 'multimodal', 'analyst', 'memory', 'clinical', 'rag'],
     railOrder: ['picks', 'ranked', 'continue', 'skills']
   }
 };
@@ -566,71 +650,28 @@ const footer = () => `<footer class="eledra-footer">
   </div>
 </footer>`;
 
-const teaserSnippet = p => {
-  if(p.teaserType === 'waveform') {
-    return `<div class="teaser-animation waveform-anim">
-      <div class="wave-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="teaser-meta-badge"><i data-lucide="audio-lines"></i> SUB-750MS STREAM</div>
-    </div>`;
-  }
-  if(p.teaserType === 'scanner') {
-    return `<div class="teaser-animation scanner-anim">
-      <div class="scan-grid"></div>
-      <div class="scan-laser"></div>
-      <div class="teaser-meta-badge"><i data-lucide="scan-eye"></i> 99.4% PARSED</div>
-    </div>`;
-  }
-  if(p.teaserType === 'vectors') {
-    return `<div class="teaser-animation vector-anim">
-      <div class="vector-nodes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="teaser-meta-badge"><i data-lucide="database"></i> CHROMADB CHUNKS</div>
-    </div>`;
-  }
-  if(p.teaserType === 'terminal') {
-    return `<div class="teaser-animation terminal-anim">
-      <div class="code-line">&gt; df.clean().run()</div>
-      <div class="code-line green">&gt; fix_loop[0]: OK</div>
-      <div class="teaser-meta-badge"><i data-lucide="terminal"></i> SANDBOX REPL</div>
-    </div>`;
-  }
-  if(p.teaserType === 'agents') {
-    return `<div class="teaser-animation agents-anim">
-      <div class="agent-pills"><span>Web</span><em>➔</em><span>Audio</span><em>➔</em><span>Gemini</span></div>
-      <div class="teaser-meta-badge"><i data-lucide="bot"></i> MULTI-AGENT</div>
-    </div>`;
-  }
-  if(p.teaserType === 'kanban') {
-    return `<div class="teaser-animation kanban-anim">
-      <div class="kanban-pills"><span>To Do</span><em>➔</em><span>In Progress</span><em>➔</em><span>Done</span></div>
-      <div class="teaser-meta-badge"><i data-lucide="layout-grid"></i> REALTIME SYNC</div>
-    </div>`;
-  }
-  return `<div class="teaser-animation graph-anim">
-    <div class="graph-pulse"></div>
-    <div class="teaser-meta-badge"><i data-lucide="network"></i> MEM0 GRAPH</div>
-  </div>`;
-};
-
 const card = (p, rank=false) => `<article tabindex="0" class="title-card" data-project="${p.id}" data-search="${p.title.toLowerCase()} ${p.stack.join(' ').toLowerCase()}">
   ${rank?`<span class="top-number">${p.rank}</span>`:''}
   <div class="card-poster">
-    <img src="${p.image}" alt="${p.title} interface" loading="lazy" draggable="false">
+    <img src="${p.image}" alt="${p.title} interface" loading="lazy" decoding="async" draggable="false">
     <span class="card-title">${p.short}</span>
   </div>
   <div class="card-hover">
     <div class="hover-actions">
-      <a href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Open repository" title="View Code on GitHub"><i data-lucide="play"></i></a>
+      ${p.hasCollection
+        ? `<button data-info="${p.id}" aria-label="Explore ${p.short}" title="Explore 73 Designs"><i data-lucide="play"></i></button>`
+        : `<a href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="Open repository" title="View Code on GitHub"><i data-lucide="play"></i></a>`}
       <button data-info="${p.id}" aria-label="More information" title="Open Project Details"><i data-lucide="info"></i></button>
       ${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="round secondary" aria-label="${p.demoLabel || 'Launch Demo'}" title="${p.demoLabel || 'Launch Demo'}"><i data-lucide="${p.demoIcon || 'external-link'}"></i></a>`:''}
       <span></span>
-      <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="round secondary" aria-label="GitHub"><i data-lucide="github"></i></a>
+      <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="round secondary" aria-label="GitHub" title="Open Repository on GitHub"><i data-lucide="github"></i></a>
     </div>
   </div>
 </article>`;
 
 const listCard = p => `<article class="list-item-card" data-project="${p.id}" data-search="${p.title.toLowerCase()} ${p.stack.join(' ').toLowerCase()}">
   <div class="list-card-thumb" onclick="openDetails('${p.id}')">
-    <img src="${p.image}" alt="${p.title}" loading="lazy">
+    <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async">
   </div>
   <div class="list-card-info">
     <div class="list-card-header">
@@ -653,7 +694,7 @@ const listCard = p => `<article class="list-item-card" data-project="${p.id}" da
 
 const projectCatalogCard = p => `<article tabindex="0" class="project-catalog-card" data-project="${p.id}" data-search="${p.title.toLowerCase()} ${p.stack.join(' ').toLowerCase()} ${p.desc.toLowerCase()}">
   <div class="pcard-preview" onclick="openDetails('${p.id}')">
-    <img src="${p.image}" alt="${p.title}" loading="lazy">
+    <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async">
     <div class="pcard-preview-gradient"></div>
     <span class="pcard-teaser-pill">${p.runtime}</span>
   </div>
@@ -683,108 +724,292 @@ const projectCatalogCard = p => `<article tabindex="0" class="project-catalog-ca
 
 const deckMeta = {
   voice: {
-    deckPill: 'CONVERSATIONAL AI',
-    deckIcon: 'phone-call',
+    plateTone: 'crimson',
     deckTitle: 'Voice AI',
+    deckSub: 'Full-duplex telephony',
     deckStat: '<750ms',
-    deckStatLabel: 'RESPONSE LATENCY'
+    deckStatLabel: 'Response latency'
   },
   clinical: {
-    deckPill: 'HEALTHCARE AI',
-    deckIcon: 'activity',
+    plateTone: 'teal',
     deckTitle: 'Clinical Reporter',
+    deckSub: 'Medical scans to reports',
     deckStat: '99.4%',
-    deckStatLabel: 'VALIDATED ACCURACY'
+    deckStatLabel: 'Validated accuracy'
   },
   analyst: {
-    deckPill: 'DATAMIND AI',
-    deckIcon: 'terminal',
+    plateTone: 'brass',
     deckTitle: 'LLM Data Analyst',
+    deckSub: 'Self-fixing Pandas REPL',
     deckStat: '91%',
-    deckStatLabel: 'SELF-FIX REPL'
+    deckStatLabel: 'Self-fix rate'
+  },
+  'design-archive': {
+    plateTone: 'parchment',
+    deckTitle: 'Design Archive',
+    deckSub: 'Editorial UI studies',
+    deckStat: '73',
+    deckStatLabel: 'Standalone builds'
   },
   collabboard: {
-    deckPill: 'COLLABORATION',
-    deckIcon: 'layout-grid',
+    plateTone: 'obsidian',
     deckTitle: 'CollabBoard',
-    deckStat: 'LIVE SYNC',
-    deckStatLabel: 'SUPABASE WS'
+    deckSub: 'Realtime Kanban sync',
+    deckStat: 'Live sync',
+    deckStatLabel: 'Supabase WS'
   },
   rag: {
-    deckPill: 'NATIVE RAG',
-    deckIcon: 'layers',
+    plateTone: 'sage',
     deckTitle: 'Native RAG Engine',
+    deckSub: 'Grounded OCR retrieval',
     deckStat: '42ms',
-    deckStatLabel: 'RETRIEVAL LATENCY'
+    deckStatLabel: 'Vector lookup'
   },
   multimodal: {
-    deckPill: 'AGENT WORKFLOW',
-    deckIcon: 'workflow',
+    plateTone: 'indigo',
     deckTitle: 'Multimodal Agent',
-    deckStat: 'MULTI-TOOL',
-    deckStatLabel: 'GEMINI REASONING'
+    deckSub: 'Search, audio & Gemini',
+    deckStat: '3-stage',
+    deckStatLabel: 'Tool pipeline'
   },
   memory: {
-    deckPill: 'GRAPH MEMORY',
-    deckIcon: 'cpu',
+    plateTone: 'espresso',
     deckTitle: 'Mem0 Engine',
-    deckStat: 'GRAPH',
-    deckStatLabel: 'PERSISTENT MEMORY'
+    deckSub: 'Persistent fact graph',
+    deckStat: 'Graph',
+    deckStatLabel: 'Qdrant memory'
   }
 };
 
-const deckCard = (p, index, total = 7) => {
+const plateDiagrams = {
+  voice: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+    <rect x="22" y="20" width="76" height="18" rx="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.22"/>
+    <circle cx="32" cy="29" r="2.6" fill="currentColor"/>
+    <text x="40" y="32" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.86">TWILIO WS</text>
+    <text x="236" y="32" text-anchor="end" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.58">8kHz PCM</text>
+    <line x1="22" y1="74" x2="238" y2="74" stroke="currentColor" stroke-opacity="0.14"/>
+    <g class="plate-bob" fill="currentColor">
+      <rect x="28" y="68" width="3.5" height="12" rx="1.75" fill-opacity="0.35"/>
+      <rect x="37" y="61" width="3.5" height="26" rx="1.75" fill-opacity="0.5"/>
+      <rect x="46" y="55" width="3.5" height="38" rx="1.75" fill-opacity="0.65"/>
+      <rect x="55" y="46" width="3.5" height="56" rx="1.75" fill-opacity="0.88"/>
+      <rect x="64" y="58" width="3.5" height="32" rx="1.75" fill-opacity="0.6"/>
+      <rect x="73" y="49" width="3.5" height="50" rx="1.75" fill-opacity="0.82"/>
+      <rect x="82" y="64" width="3.5" height="20" rx="1.75" fill-opacity="0.45"/>
+      <rect x="91" y="52" width="3.5" height="44" rx="1.75" fill-opacity="0.72"/>
+      <rect x="100" y="66" width="3.5" height="16" rx="1.75" fill-opacity="0.38"/>
+      <rect x="109" y="70" width="3.5" height="8" rx="1.75" fill-opacity="0.28"/>
+      <rect x="126" y="65" width="3.5" height="18" rx="1.75" fill-opacity="0.48"/>
+      <rect x="135" y="54" width="3.5" height="40" rx="1.75" fill-opacity="0.76"/>
+      <rect x="144" y="44" width="3.5" height="60" rx="1.75"/>
+      <rect x="153" y="50" width="3.5" height="48" rx="1.75" fill-opacity="0.9"/>
+      <rect x="162" y="59" width="3.5" height="30" rx="1.75" fill-opacity="0.65"/>
+      <rect x="171" y="48" width="3.5" height="52" rx="1.75" fill-opacity="0.88"/>
+      <rect x="180" y="56" width="3.5" height="36" rx="1.75" fill-opacity="0.7"/>
+      <rect x="189" y="62" width="3.5" height="24" rx="1.75" fill-opacity="0.54"/>
+      <rect x="198" y="53" width="3.5" height="42" rx="1.75" fill-opacity="0.78"/>
+      <rect x="207" y="63" width="3.5" height="22" rx="1.75" fill-opacity="0.5"/>
+      <rect x="216" y="67" width="3.5" height="14" rx="1.75" fill-opacity="0.38"/>
+      <rect x="225" y="70" width="3.5" height="8" rx="1.75" fill-opacity="0.28"/>
+    </g>
+    <line class="plate-dash" x1="118" y1="42" x2="118" y2="108" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 3" stroke-opacity="0.7"/>
+    <text x="28" y="113" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.5" opacity="0.55">STT IN</text>
+    <text x="124" y="113" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.5" opacity="0.88">GROQ &lt;750ms</text>
+  </svg>`,
+
+  clinical: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="114" height="112" rx="11" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.2"/>
+    <circle cx="69" cy="66" r="38" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="2 3"/>
+    <circle cx="69" cy="66" r="25" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.45"/>
+    <line x1="69" y1="22" x2="69" y2="35" stroke="currentColor" stroke-opacity="0.35"/>
+    <line x1="69" y1="97" x2="69" y2="110" stroke="currentColor" stroke-opacity="0.35"/>
+    <line x1="25" y1="66" x2="38" y2="66" stroke="currentColor" stroke-opacity="0.35"/>
+    <line x1="100" y1="66" x2="113" y2="66" stroke="currentColor" stroke-opacity="0.35"/>
+    <g class="plate-bob">
+      <path d="M57 52h-7v7M81 52h7v7M57 80h-7v-7M81 80h7v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="69" cy="66" r="6" fill="currentColor"/>
+    </g>
+    <text x="20" y="24" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.5" opacity="0.6">DICOM</text>
+    <rect x="134" y="10" width="114" height="112" rx="11" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.2"/>
+    <text x="145" y="27" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.72">FINDINGS</text>
+    <line x1="145" y1="36" x2="236" y2="36" stroke="currentColor" stroke-opacity="0.16"/>
+    <rect x="145" y="45" width="84" height="6" rx="3" fill="currentColor" fill-opacity="0.72"/>
+    <rect x="145" y="57" width="66" height="5" rx="2.5" fill="currentColor" fill-opacity="0.32"/>
+    <rect x="145" y="68" width="76" height="5" rx="2.5" fill="currentColor" fill-opacity="0.32"/>
+    <rect x="145" y="79" width="54" height="5" rx="2.5" fill="currentColor" fill-opacity="0.24"/>
+    <rect x="145" y="96" width="91" height="17" rx="5" fill="currentColor"/>
+    <path d="M153 104.5l2.5 2.5 5-5" stroke="var(--plate-bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="166" y="107.5" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">VALIDATED</text>
+  </svg>`,
+
+  analyst: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.22"/>
+    <rect x="22" y="20" width="142" height="18" rx="5" fill="currentColor" fill-opacity="0.12"/>
+    <text x="30" y="32" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.88">&gt; df.groupby("region")</text>
+    <rect x="172" y="20" width="66" height="18" rx="9" fill="currentColor"/>
+    <text x="205" y="32" text-anchor="middle" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">AUTO-FIX</text>
+    <line x1="24" y1="104" x2="236" y2="104" stroke="currentColor" stroke-opacity="0.24"/>
+    <line x1="24" y1="76" x2="236" y2="76" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="2 3"/>
+    <rect x="34" y="84" width="20" height="20" rx="3" fill="currentColor" fill-opacity="0.22"/>
+    <rect x="66" y="72" width="20" height="32" rx="3" fill="currentColor" fill-opacity="0.32"/>
+    <rect x="98" y="64" width="20" height="40" rx="3" fill="currentColor" fill-opacity="0.44"/>
+    <rect x="130" y="54" width="20" height="50" rx="3" fill="currentColor" fill-opacity="0.62"/>
+    <rect x="162" y="48" width="20" height="56" rx="3" fill="currentColor" fill-opacity="0.84"/>
+    <rect x="194" y="44" width="20" height="60" rx="3" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-dasharray="2.5 2.5" stroke-opacity="0.6"/>
+    <path d="M44 80 L76 68 L108 60 L140 50 L172 44" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="plate-dash" d="M172 44 L224 38" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3.5 3.5" stroke-linecap="round"/>
+    <circle class="plate-bob" cx="172" cy="44" r="4.5" fill="currentColor"/>
+  </svg>`,
+
+  'design-archive': `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.2"/>
+    <circle cx="25" cy="22" r="2.2" fill="currentColor" fill-opacity="0.45"/>
+    <circle cx="33" cy="22" r="2.2" fill="currentColor" fill-opacity="0.3"/>
+    <circle cx="41" cy="22" r="2.2" fill="currentColor" fill-opacity="0.2"/>
+    <text x="236" y="25" text-anchor="end" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.58">01 — 73</text>
+    <line x1="12" y1="32" x2="248" y2="32" stroke="currentColor" stroke-opacity="0.14"/>
+    <rect x="22" y="42" width="68" height="70" rx="7" fill="currentColor"/>
+    <rect x="30" y="51" width="38" height="5" rx="2.5" fill="var(--plate-bg)"/>
+    <rect x="30" y="60" width="26" height="3.5" rx="1.75" fill="var(--plate-bg)" fill-opacity="0.6"/>
+    <circle cx="64" cy="90" r="14" stroke="var(--plate-bg)" stroke-width="1.4" stroke-opacity="0.55"/>
+    <circle cx="64" cy="90" r="6" fill="var(--plate-bg)" fill-opacity="0.9"/>
+    <g class="plate-bob">
+      <rect x="98" y="42" width="68" height="70" rx="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.35"/>
+      <text x="132" y="75" text-anchor="middle" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="600">Aa</text>
+      <line x1="110" y1="87" x2="154" y2="87" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.72"/>
+      <line x1="116" y1="96" x2="148" y2="96" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.38"/>
+    </g>
+    <rect x="174" y="42" width="64" height="44" rx="7" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.32"/>
+    <rect x="182" y="50" width="22" height="28" rx="3" fill="currentColor" fill-opacity="0.68"/>
+    <rect x="208" y="50" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.28"/>
+    <rect x="208" y="66" width="22" height="12" rx="3" fill="currentColor" fill-opacity="0.18"/>
+    <circle cx="186" cy="102" r="5" fill="currentColor"/>
+    <circle cx="201" cy="102" r="5" fill="currentColor" fill-opacity="0.45"/>
+    <circle cx="216" cy="102" r="5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.6"/>
+  </svg>`,
+
+  collabboard: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.18"/>
+    <text x="24" y="26" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.72">WORKSPACE</text>
+    <circle cx="212" cy="23" r="6" fill="currentColor" fill-opacity="0.22" stroke="var(--plate-bg)" stroke-width="1.2"/>
+    <circle cx="222" cy="23" r="6" fill="currentColor" fill-opacity="0.48" stroke="var(--plate-bg)" stroke-width="1.2"/>
+    <circle cx="232" cy="23" r="6" fill="currentColor" stroke="var(--plate-bg)" stroke-width="1.2"/>
+    <line x1="12" y1="35" x2="248" y2="35" stroke="currentColor" stroke-opacity="0.14"/>
+    <rect x="22" y="44" width="66" height="68" rx="7" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
+    <rect x="28" y="52" width="54" height="22" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.22"/>
+    <line x1="34" y1="60" x2="68" y2="60" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
+    <line x1="34" y1="67" x2="54" y2="67" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.3"/>
+    <rect x="28" y="80" width="54" height="22" rx="4" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16"/>
+    <rect x="97" y="44" width="66" height="68" rx="7" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
+    <g class="plate-bob">
+      <rect x="103" y="52" width="54" height="30" rx="5" fill="currentColor"/>
+      <line x1="110" y1="62" x2="146" y2="62" stroke="var(--plate-bg)" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="110" y1="70" x2="132" y2="70" stroke="var(--plate-bg)" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.65"/>
+      <path d="M150 76l9 4-4 2-2 4-3-10z" fill="currentColor" stroke="var(--plate-bg)" stroke-width="1"/>
+    </g>
+    <rect x="172" y="44" width="66" height="68" rx="7" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
+    <rect x="178" y="52" width="54" height="22" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.22"/>
+    <line x1="184" y1="60" x2="218" y2="60" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/>
+    <path class="plate-dash" d="M82 63c8 0 11 2 21 2" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2.5" stroke-opacity="0.72"/>
+  </svg>`,
+
+  rag: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+    <rect x="22" y="22" width="64" height="22" rx="5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.32"/>
+    <line x1="30" y1="30" x2="66" y2="30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.72"/>
+    <line x1="30" y1="37" x2="54" y2="37" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.35"/>
+    <rect x="22" y="55" width="64" height="22" rx="5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.52"/>
+    <line x1="30" y1="63" x2="74" y2="63" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.88"/>
+    <line x1="30" y1="70" x2="58" y2="70" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.45"/>
+    <rect x="22" y="88" width="64" height="22" rx="5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.32"/>
+    <line x1="30" y1="96" x2="62" y2="96" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.72"/>
+    <line x1="30" y1="103" x2="50" y2="103" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.35"/>
+    <path class="plate-dash" d="M86 33c20 0 22 33 56 33M86 66h56M86 99c20 0 22-33 56-33" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+    <circle cx="114" cy="48" r="2.5" fill="currentColor" fill-opacity="0.45"/>
+    <circle cx="114" cy="66" r="3.5" fill="currentColor"/>
+    <circle cx="114" cy="84" r="2.5" fill="currentColor" fill-opacity="0.45"/>
+    <g class="plate-bob">
+      <rect x="146" y="34" width="90" height="64" rx="10" fill="currentColor"/>
+      <line x1="158" y1="50" x2="216" y2="50" stroke="var(--plate-bg)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="158" y1="60" x2="224" y2="60" stroke="var(--plate-bg)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.72"/>
+      <line x1="158" y1="70" x2="196" y2="70" stroke="var(--plate-bg)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.72"/>
+      <rect x="158" y="80" width="22" height="11" rx="3" fill="var(--plate-bg)" fill-opacity="0.22"/>
+      <text x="169" y="88" text-anchor="middle" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">[1]</text>
+      <rect x="184" y="80" width="22" height="11" rx="3" fill="var(--plate-bg)" fill-opacity="0.22"/>
+      <text x="195" y="88" text-anchor="middle" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">[2]</text>
+    </g>
+  </svg>`,
+
+  multimodal: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+    <rect x="24" y="22" width="84" height="28" rx="7" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.28"/>
+    <text x="34" y="39" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.88">01 SERPAPI</text>
+    <rect x="24" y="82" width="84" height="28" rx="7" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.28"/>
+    <text x="34" y="99" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.88">02 YT-AUDIO</text>
+    <path class="plate-dash" d="M108 36c20 0 18 30 38 30M108 96c20 0 18-30 38-30" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3" stroke-opacity="0.62"/>
+    <g class="plate-bob">
+      <rect x="148" y="36" width="88" height="60" rx="10" fill="currentColor"/>
+      <text x="160" y="54" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">GEMINI 2.5</text>
+      <line x1="160" y1="65" x2="222" y2="65" stroke="var(--plate-bg)" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.82"/>
+      <line x1="160" y1="74" x2="210" y2="74" stroke="var(--plate-bg)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.6"/>
+      <line x1="160" y1="83" x2="196" y2="83" stroke="var(--plate-bg)" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.45"/>
+    </g>
+  </svg>`,
+
+  memory: `<svg viewBox="0 0 260 132" fill="none" aria-hidden="true">
+    <rect x="12" y="10" width="236" height="112" rx="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.18"/>
+    <circle cx="130" cy="66" r="44" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="2 4"/>
+    <path class="plate-dash" d="M62 34L130 66M198 34L130 66M62 98L130 66M198 98L130 66" stroke="currentColor" stroke-width="1.25" stroke-dasharray="3 3" stroke-opacity="0.52"/>
+    <rect x="24" y="22" width="60" height="22" rx="11" fill="var(--plate-bg)" stroke="currentColor" stroke-opacity="0.48"/>
+    <text x="54" y="36" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.88">FACTS</text>
+    <rect x="176" y="22" width="60" height="22" rx="11" fill="var(--plate-bg)" stroke="currentColor" stroke-opacity="0.48"/>
+    <text x="206" y="36" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.88">QDRANT</text>
+    <rect x="22" y="88" width="66" height="22" rx="11" fill="var(--plate-bg)" stroke="currentColor" stroke-opacity="0.34" stroke-dasharray="2.5 2.5"/>
+    <text x="55" y="102" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" opacity="0.62">OVERRIDE</text>
+    <rect x="174" y="88" width="64" height="22" rx="11" fill="var(--plate-bg)" stroke="currentColor" stroke-opacity="0.48"/>
+    <text x="206" y="102" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8.5" opacity="0.88">CONTEXT</text>
+    <g class="plate-bob">
+      <circle cx="130" cy="66" r="20" fill="currentColor"/>
+      <text x="130" y="69" text-anchor="middle" fill="var(--plate-bg)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">MEM0</text>
+    </g>
+  </svg>`
+};
+
+const deckCard = (p, index) => {
   const meta = deckMeta[p.id] || {
-    deckPill: p.short.toUpperCase(),
-    deckIcon: 'code',
+    plateTone: 'obsidian',
     deckTitle: p.title,
+    deckSub: p.short,
     deckStat: p.runtime,
-    deckStatLabel: 'BENCHMARK'
+    deckStatLabel: 'Benchmark'
   };
+  const diagram = plateDiagrams[p.id] || plateDiagrams.memory;
 
-  const mid = (total - 1) / 2;
-  const diff = index - mid;
-  const rot = (diff * 3.6).toFixed(1);
-  const yOffset = Math.round(Math.abs(diff) * Math.abs(diff) * 1.6);
-  const zBase = index + 1;
+  return `<article tabindex="0" role="button" aria-label="${meta.deckTitle} — ${meta.deckSub}. Open project details" class="deck-card plate-card plate-tone--${meta.plateTone}" data-project="${p.id}" data-index="${index}" data-search="${p.title.toLowerCase()} ${p.stack.join(' ').toLowerCase()} ${p.desc.toLowerCase()}">
+    <span class="plate-arrow" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </span>
 
-  return `<article tabindex="0" class="deck-card" data-project="${p.id}" data-index="${index}" data-search="${p.title.toLowerCase()} ${p.stack.join(' ').toLowerCase()} ${p.desc.toLowerCase()}" style="--rest-rotate: ${rot}deg; --rest-y: ${yOffset}px; --z-base: ${zBase};">
-    <div class="deck-card-top">
-      <span class="deck-pill">${meta.deckPill}</span>
+    <div class="plate-diagram">
+      ${diagram}
     </div>
 
-    <div class="deck-card-header">
-      <div class="deck-icon">
-        <i data-lucide="${meta.deckIcon}"></i>
-      </div>
-      <h3 class="deck-title">${meta.deckTitle}</h3>
+    <div class="plate-copy">
+      <h3 class="plate-title">${meta.deckTitle}</h3>
+      <p class="plate-sub">${meta.deckSub}</p>
     </div>
 
-    <p class="deck-desc">${p.desc}</p>
-
-    <div class="deck-metric-block">
-      <div class="deck-stat">${meta.deckStat}</div>
-      <div class="deck-stat-label">${meta.deckStatLabel}</div>
-    </div>
-
-    <div class="deck-card-actions">
-      <button class="deck-action-primary" onclick="event.stopPropagation(); openDetails('${p.id}')">
-        <span>LEARN MORE</span>
-        <i data-lucide="chevron-right"></i>
-      </button>
-      <div class="deck-action-links">
-        <a href="${p.repo}" target="_blank" class="deck-sub-link" title="Source Code on GitHub" onclick="event.stopPropagation();">
-          <i data-lucide="github"></i>
-        </a>
-        ${p.demo ? `<a href="${p.demo}" target="_blank" class="deck-sub-link" title="${p.demoLabel || 'Open Live Demo'}" onclick="event.stopPropagation();"><i data-lucide="${p.demoIcon || 'external-link'}"></i></a>` : ''}
-      </div>
+    <div class="plate-metric-row">
+      <span class="plate-stat">${meta.deckStat}</span>
+      <span class="plate-stat-label">${meta.deckStatLabel}</span>
     </div>
   </article>`;
 };
 
-const renderDeckView = items => `<div class="fanned-deck-container">
-  <div class="fanned-deck-track" id="fanned-deck-track">
-    ${items.map((p, i) => deckCard(p, i, items.length)).join('')}
+const renderDeckView = items => `<div class="plate-grid-wrap">
+  <div class="plate-grid" id="fanned-deck-track">
+    ${items.map((p, i) => deckCard(p, i)).join('')}
   </div>
 </div>`;
 
@@ -796,30 +1021,17 @@ function bindDeckInteractions() {
   cards.forEach(card => {
     card.addEventListener('click', (e) => {
       if (e.target.closest('a, button')) return;
-
-      const isAlreadyFocused = card.classList.contains('is-focused');
-      cards.forEach(c => c.classList.remove('is-focused'));
-      
-      if (!isAlreadyFocused) {
-        card.classList.add('is-focused');
-      } else {
-        const id = card.getAttribute('data-project');
-        if (id) openDetails(id);
-      }
+      const id = card.getAttribute('data-project');
+      if (id) openDetails(id);
     });
 
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
         const id = card.getAttribute('data-project');
         if (id) openDetails(id);
       }
     });
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#fanned-deck-track')) {
-      cards.forEach(c => c.classList.remove('is-focused'));
-    }
   });
 }
 
@@ -837,7 +1049,7 @@ const rail = (title, items, klass='') => `<section class="rail-section ${klass} 
 
 function profileGate(){
   return `<section class="profiles-screen" id="profiles">
-    <a href="${routes.home}" class="profiles-logo"><img src="${files.logo}" alt="AZ"></a>
+    <a href="${routes.home}" class="profiles-logo"><img src="${files.logo}" alt="AZ" decoding="async"></a>
     <button class="profile-sound-status" id="sound-toggle" aria-label="Toggle Sound">
       <i data-lucide="${soundEnabled?'volume-2':'volume-x'}"></i> Sound ${soundEnabled?'on':'off'}
     </button>
@@ -846,25 +1058,25 @@ function profileGate(){
       <div class="profiles-list">
         <button class="viewer" data-profile="Recruiter">
           <span class="viewer-art recruiter">
-            <img src="${profileMemes.Recruiter}" alt="Recruiter" class="viewer-img">
+            <img src="${profileMemes.Recruiter}" alt="Recruiter" class="viewer-img" decoding="async" fetchpriority="high">
           </span>
           <b>Recruiter</b>
         </button>
         <button class="viewer" data-profile="Client">
           <span class="viewer-art client">
-            <img src="${profileMemes.Client}" alt="Client" class="viewer-img">
+            <img src="${profileMemes.Client}" alt="Client" class="viewer-img" decoding="async" fetchpriority="high">
           </span>
           <b>Client</b>
         </button>
         <button class="viewer" data-profile="Developer">
           <span class="viewer-art developer">
-            <img src="${profileMemes.Developer}" alt="Developer" class="viewer-img">
+            <img src="${profileMemes.Developer}" alt="Developer" class="viewer-img" decoding="async" fetchpriority="high">
           </span>
           <b>Developer</b>
         </button>
         <button class="viewer" data-profile="Explorer">
           <span class="viewer-art explorer">
-            <img src="${profileMemes.Explorer}" alt="Explorer" class="viewer-img">
+            <img src="${profileMemes.Explorer}" alt="Explorer" class="viewer-img" decoding="async" fetchpriority="high">
           </span>
           <b>Explorer</b>
         </button>
@@ -924,11 +1136,11 @@ function home(){
   return `${showGate ? profileGate() : ''}
   ${nav('home')}
   <main class="browse-page">
-    <section class="billboard" id="hero-billboard">
+    <section class="billboard hero-waiting" id="hero-billboard">
       <div class="billboard-bg"></div>
       <div class="billboard-copy">
         <p class="original"><span>A</span> SERIES · PROFILE: <em id="profile-pill">${prof.toUpperCase()}</em></p>
-        <h1>ABDULLAH<br><em>ZAFAR</em></h1>
+        <h1><span class="hero-line-mask"><span class="hero-line">ABDULLAH</span></span><span class="hero-line-mask"><span class="hero-line"><em>ZAFAR</em></span></span></h1>
         <p class="billboard-ranking" id="billboard-ranking-text">${cfg.tagline}</p>
         <p class="billboard-description" id="billboard-desc-text">${cfg.description}</p>
         <div class="billboard-buttons" id="billboard-buttons-container">
@@ -955,12 +1167,13 @@ function home(){
 }
 
 function experienceCard(n,title,company,date,progress){
+  const barDelay = 180 + Math.max(0, Number(n) - 1) * 110;
   return `<a href="${routes.experience}" class="continue-card" tabindex="0">
     <span class="episode-number">${n}</span>
     <div>
       <b>${title}</b>
       <p>${company} · ${date}</p>
-      <i><em style="width:${progress}%"></em></i>
+      <i><em style="width:${progress}%;--bar-delay:${barDelay}ms"></em></i>
     </div>
     <span class="episode-play"><i data-lucide="play"></i></span>
   </a>`;
@@ -970,11 +1183,13 @@ function modal(){
   return `<dialog class="details-modal" id="details-modal">
     <button class="modal-close" aria-label="Close"><i data-lucide="x"></i></button>
     <div class="modal-hero">
-      <img alt="Project screenshot">
-      <div>
+      <div class="modal-hero-copy">
         <p class="original"><span>A</span> ORIGINAL PROJECT</p>
         <h2></h2>
         <div class="modal-actions"></div>
+      </div>
+      <div class="modal-hero-media">
+        <img alt="Project screenshot">
       </div>
     </div>
     <div class="modal-body">
@@ -985,9 +1200,11 @@ function modal(){
       <aside>
         <p><b>Technologies:</b> <span class="modal-stack"></span></p>
         <p><b>Creator:</b> Abdullah Zafar</p>
-        <p><b>Genre:</b> AI Engineering</p>
+        <p><b>Genre:</b> <span class="modal-genre">AI Engineering</span></p>
       </aside>
     </div>
+    <section class="modal-collection" id="modal-collection" hidden></section>
+    <div class="study-lightbox" id="study-lightbox" hidden role="dialog" aria-modal="true" aria-label="Design study preview"></div>
   </dialog>`;
 }
 
@@ -1009,7 +1226,7 @@ function projectsPage(){
         </div>
         <div class="catalog-actions-right">
           <div class="catalog-controls">
-            <button class="${viewMode==='deck'?'active':''}" id="view-deck-btn" aria-label="3D Deck view" title="3D Fanned Deck View"><i data-lucide="layers"></i></button>
+            <button class="${viewMode==='deck'?'active':''}" id="view-deck-btn" aria-label="Editorial plate cards view" title="Editorial Cards View"><i data-lucide="layers"></i></button>
             <button class="${viewMode==='grid'?'active':''}" id="view-grid-btn" aria-label="Grid view" title="Grid View"><i data-lucide="grid-3x3"></i></button>
             <button class="${viewMode==='list'?'active':''}" id="view-list-btn" aria-label="List view" title="List View"><i data-lucide="list"></i></button>
           </div>
@@ -1029,7 +1246,7 @@ function experiencePage(){
   return `${nav('experience')}
   <main class="sub-page">
     <section class="page-billboard experience-billboard">
-      <video class="billboard-video" autoplay loop muted playsinline preload="auto" poster="assets/images/projects/background%20image%20for%20experience.png?v=2">
+      <video class="billboard-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/projects/background-image-for-experience.webp?v=41">
         <source src="assets/images/projects/VIDEO%20FOR%20EXPERIENCE%20BACKGROUND.webm" type="video/webm">
         <source src="assets/images/projects/VIDEO%20FOR%20EXPERIENCE%20BACKGROUND.mp4" type="video/mp4">
       </video>
@@ -1058,7 +1275,8 @@ function experiencePage(){
 
 function episode(n,title,meta,desc,icon,certUrl=null,certTitle=null,certSubtitle=null){
   const certBtnText = n === '4' ? 'View Offer Letter' : 'View Certificate';
-  return `<article class="episode reveal" tabindex="0" ${certUrl ? `data-cert="${certUrl}" data-cert-title="${certTitle}" data-cert-subtitle="${certSubtitle || ''}"` : ''}>
+  const delayMs = Math.max(0, (Number(n) - 1) * 55);
+  return `<article class="episode reveal" style="--reveal-delay:${delayMs}ms" tabindex="0" ${certUrl ? `data-cert="${certUrl}" data-cert-title="${certTitle}" data-cert-subtitle="${certSubtitle || ''}"` : ''}>
     <span class="episode-index">${n}</span>
     <div class="episode-thumb">
       <i data-lucide="${icon}"></i>
@@ -1078,7 +1296,7 @@ function episode(n,title,meta,desc,icon,certUrl=null,certTitle=null,certSubtitle
 
 function certModal(){
   return `<dialog class="details-modal cert-modal" id="cert-modal">
-    <button class="modal-close" aria-label="Close" onclick="$('#cert-modal')?.close()"><i data-lucide="x"></i></button>
+    <button class="modal-close" aria-label="Close" onclick="closeCertModal()"><i data-lucide="x"></i></button>
     <div class="cert-modal-inner">
       <div class="cert-modal-header">
         <h2 id="cert-modal-title">Spiral Lab · Certificate of Completion</h2>
@@ -1094,7 +1312,7 @@ function certModal(){
         <a id="cert-modal-fullscreen" href="${files.spiralCert}" target="_blank" class="info-btn">
           <i data-lucide="external-link"></i> Full Resolution
         </a>
-        <button class="info-btn" type="button" onclick="$('#cert-modal')?.close()"><i data-lucide="x"></i> Close</button>
+        <button class="info-btn" type="button" onclick="closeCertModal()"><i data-lucide="x"></i> Close</button>
       </div>
     </div>
   </dialog>`;
@@ -1105,7 +1323,7 @@ function stackSection(){
   return `<section class="stack-section reveal">
     <h2>Cast & Technology</h2>
     <div>
-      ${skills.map(([l,n])=>`<span tabindex="0"><img src="assets/icons/${l}.svg" alt="${n}">${n}</span>`).join('')}
+      ${skills.map(([l,n], idx)=>`<span tabindex="0" style="--chip-delay:${idx * 45}ms"><img src="assets/icons/${l}.svg" alt="${n}">${n}</span>`).join('')}
     </div>
   </section>`;
 }
@@ -1114,7 +1332,7 @@ function aboutPage(){
   return `${nav('about')}
   <main class="sub-page">
     <section class="about-hero">
-      <div class="about-photo"><img src="${files.portrait}" alt="Abdullah Zafar"></div>
+      <div class="about-photo"><img src="${files.portrait}" alt="Abdullah Zafar" decoding="async" fetchpriority="high"></div>
       <div>
         <p class="original"><span>A</span> BIOGRAPHY</p>
         <h1>ABDULLAH<br>ZAFAR</h1>
@@ -1128,20 +1346,20 @@ function aboutPage(){
       </div>
     </section>
     <section class="achievement-row">
-      <article tabindex="0">
+      <article class="reveal" style="--reveal-delay:0ms" tabindex="0">
         <span>01</span>
-        <h2>National Rank #70</h2>
+        <h2 data-count-to="70" data-count-prefix="National Rank #" data-count-suffix="">National Rank #70</h2>
         <p>Ranked 70th in Pakistan among thousands of Codeforces competitors.</p>
       </article>
-      <article tabindex="0">
+      <article class="reveal" style="--reveal-delay:95ms" tabindex="0">
         <span>02</span>
-        <h2>100+ Day Streak</h2>
+        <h2 data-count-to="100" data-count-prefix="" data-count-suffix="+ Day Streak">100+ Day Streak</h2>
         <p>Maintained a daily competitive-programming challenge streak.</p>
       </article>
-      <article tabindex="0">
+      <article class="reveal" style="--reveal-delay:190ms" tabindex="0">
         <span>03</span>
-        <h2>${projects.length} Pinned Builds</h2>
-        <p>A portfolio spanning real-time voice, collaborative workspaces, RAG, multimodal agents, memory, health, and data.</p>
+        <h2 data-count-to="${projects.length}" data-count-prefix="" data-count-suffix=" Pinned Builds">${projects.length} Pinned Builds</h2>
+        <p>A portfolio spanning real-time voice, web design systems, collaborative workspaces, RAG, multimodal agents, memory, health, and data.</p>
       </article>
     </section>
   </main>
@@ -1157,7 +1375,7 @@ function contactPage(){
       <p>Hiring for an AI role or building a serious AI product? Send the brief.</p>
     </section>
     <section class="contact-layout">
-      <form id="contact-form">
+      <form id="contact-form" class="reveal" style="--reveal-delay:0ms">
         <div class="field-row">
           <label>Name<input required name="name" autocomplete="name" placeholder="Your name"></label>
           <label>Email<input required type="email" name="email" autocomplete="email" placeholder="you@company.com"></label>
@@ -1176,7 +1394,7 @@ function contactPage(){
         <button class="play-btn" type="submit"><i data-lucide="send"></i> Send Message</button>
         <small>Transmits directly to Abdullah's inbox with instant confirmation.</small>
       </form>
-      <aside>
+      <aside class="reveal" style="--reveal-delay:80ms">
         <h2>More ways to connect</h2>
         <a target="_blank" href="${links.linkedin}">
           <i data-lucide="linkedin"></i>
@@ -1199,10 +1417,11 @@ function contactPage(){
   ${footer()}`;
 }
 
-function articleCard(a) {
-  return `<article class="article-card reveal" tabindex="0" data-article-id="${a.id}" data-category="${a.category}" data-search="${a.title.toLowerCase()} ${a.summary.toLowerCase()} ${a.stack.join(' ').toLowerCase()}">
+function articleCard(a, index = 0) {
+  const delayMs = Math.min(index, 6) * 45;
+  return `<article class="article-card reveal" style="--reveal-delay:${delayMs}ms" tabindex="0" data-article-id="${a.id}" data-category="${a.category}" data-search="${a.title.toLowerCase()} ${a.summary.toLowerCase()} ${a.stack.join(' ').toLowerCase()}">
     <div class="article-card-thumb" onclick="openArticle('${a.id}')">
-      <img src="${a.image}" alt="${a.title}" loading="lazy">
+      <img src="${a.image}" alt="${a.title}" loading="lazy" decoding="async">
       <span class="article-category-badge">${a.tag}</span>
       <span class="article-read-time"><i data-lucide="clock"></i> ${a.readTime}</span>
     </div>
@@ -1295,7 +1514,7 @@ function blogPage() {
   return `${nav('blog')}
   <main class="sub-page blog-page">
     <section class="page-billboard blog-billboard">
-      <video class="billboard-video" autoplay loop muted playsinline preload="auto" poster="assets/images/projects/background%20image%20for%20blogs.png">
+      <video class="billboard-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/projects/background-image-for-blogs.webp?v=41">
         <source src="assets/images/projects/BACKGROUND%20VIDEO%20FOR%20BLOGS.webm" type="video/webm">
         <source src="assets/images/projects/BACKGROUND%20VIDEO%20FOR%20BLOGS.mp4" type="video/mp4">
       </video>
@@ -1316,7 +1535,7 @@ function blogPage() {
         </div>
 
         <div class="article-grid" id="articles-grid">
-          ${articles.map(a => articleCard(a)).join('')}
+          ${articles.map((a, idx) => articleCard(a, idx)).join('')}
         </div>
       </section>
     </div>
@@ -1356,6 +1575,7 @@ function applyProfileUI(profileName) {
         <i data-lucide="${cfg.secondaryBtn.icon}"></i> ${cfg.secondaryBtn.text}
       </a>
     `;
+    iconify(btns);
   }
 
   const mat = $('#maturity-badge span');
@@ -1365,7 +1585,7 @@ function applyProfileUI(profileName) {
   if (navAvatar) {
     const memeSrc = profileMemes[profileName] || profileMemes.Recruiter;
     navAvatar.style.background = 'transparent';
-    navAvatar.innerHTML = `<img src="${memeSrc}" alt="${profileName}">`;
+    navAvatar.innerHTML = `<img src="${memeSrc}" alt="${profileName}" decoding="async">`;
   }
   const profileBtn = $('.profile-menu');
   if (profileBtn) {
@@ -1377,9 +1597,8 @@ function applyProfileUI(profileName) {
     railsContainer.innerHTML = renderBrowseRails(profileName);
     bindRailInteractions();
     initIntersectionObserver();
+    iconify(railsContainer);
   }
-
-  iconify();
 }
 
 function bindRailInteractions(){
@@ -1454,13 +1673,17 @@ function bindRailInteractions(){
     let hasDragged = false;
     let startX = 0;
     let startScroll = 0;
+    let cachedOffsetLeft = 0;
+    let dragRaf = 0;
+    let pendingScrollLeft = 0;
 
     r.addEventListener('mousedown', (e) => {
       if (e.button !== 0 || e.target.closest('a, button')) return;
       isDown = true;
       hasDragged = false;
       delete r.dataset.dragged;
-      startX = e.pageX - r.offsetLeft;
+      cachedOffsetLeft = r.offsetLeft;
+      startX = e.pageX - cachedOffsetLeft;
       startScroll = r.scrollLeft;
     });
 
@@ -1484,15 +1707,20 @@ function bindRailInteractions(){
 
     r.addEventListener('mousemove', (e) => {
       if (!isDown) return;
-      const x = e.pageX - r.offsetLeft;
+      const x = e.pageX - cachedOffsetLeft;
       const delta = x - startX;
       if (!hasDragged && Math.abs(delta) < 6) return;
       hasDragged = true;
       r.classList.add('is-dragging');
       e.preventDefault();
-      const walk = delta * 1.4;
-      r.scrollLeft = startScroll - walk;
-      updateArrows();
+      pendingScrollLeft = startScroll - delta * 1.4;
+      if (!dragRaf) {
+        dragRaf = requestAnimationFrame(() => {
+          dragRaf = 0;
+          r.scrollLeft = pendingScrollLeft;
+          updateArrows();
+        });
+      }
     });
 
     r.addEventListener('scroll', () => {
@@ -1525,7 +1753,9 @@ function bindRailInteractions(){
       if (railEl?.classList.contains('is-dragging') || railEl?.dataset.dragged === 'true') return;
 
       const p = projects.find(x => x.id === c.dataset.project);
-      if (p?.repo) {
+      if (p?.hasCollection) {
+        openDetails(p.id);
+      } else if (p?.repo) {
         window.open(p.repo, '_blank', 'noopener,noreferrer');
       }
     });
@@ -1539,12 +1769,146 @@ function bindRailInteractions(){
 }
 
 let observerInstance = null;
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+function triggerHeroReveal() {
+  const hero = $('#hero-billboard');
+  if (!hero) return;
+  if (prefersReducedMotion()) {
+    hero.classList.remove('hero-waiting');
+    hero.classList.add('hero-ready');
+    return;
+  }
+  hero.classList.remove('hero-ready');
+  hero.classList.add('hero-waiting');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      hero.classList.remove('hero-waiting');
+      hero.classList.add('hero-ready');
+    });
+  });
+}
+
+function staggerStageItems(container, selector, animClass = 'stage-item-enter', stepMs = 45, extraClass = '') {
+  if (!container || prefersReducedMotion()) return;
+  const items = $$(selector, container).filter(el => !el.hidden);
+  if (!items.length) return;
+  items.forEach((el, idx) => {
+    const delay = Math.min(idx, 8) * stepMs;
+    el.classList.remove(animClass);
+    if (extraClass) el.classList.remove(extraClass);
+    el.style.setProperty('--stagger-delay', `${delay}ms`);
+  });
+  requestAnimationFrame(() => {
+    items.forEach((el, idx) => {
+      const delay = Math.min(idx, 8) * stepMs;
+      el.classList.add(animClass);
+      if (extraClass) el.classList.add(extraClass);
+      const cleanup = () => {
+        el.classList.remove(animClass);
+        if (extraClass) el.classList.remove(extraClass);
+        el.style.removeProperty('--stagger-delay');
+      };
+      el.addEventListener('animationend', e => {
+        if (e.target === el) cleanup();
+      }, { once: true });
+      setTimeout(cleanup, 1100 + delay);
+    });
+  });
+}
+
+function animateCountUp(el) {
+  if (!el || el.dataset.counted === '1') return;
+  el.dataset.counted = '1';
+  const target = parseInt(el.dataset.countTo, 10);
+  if (Number.isNaN(target)) return;
+  const prefix = el.dataset.countPrefix || '';
+  const suffix = el.dataset.countSuffix || '';
+  if (prefersReducedMotion()) {
+    el.textContent = `${prefix}${target}${suffix}`;
+    return;
+  }
+  const duration = target >= 50 ? 1150 : 850;
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const val = Math.round(eased * target);
+    el.textContent = `${prefix}${val}${suffix}`;
+    if (t < 1) requestAnimationFrame(tick);
+  };
+  el.textContent = `${prefix}0${suffix}`;
+  requestAnimationFrame(tick);
+}
+
+function onElementRevealed(el) {
+  if (!el || el.dataset.animDone === '1') return;
+  el.dataset.animDone = '1';
+  if (el.classList.contains('rail-section') && !el.classList.contains('skill-rail')) {
+    staggerStageItems(el, '.title-card, .continue-card', 'rail-card-enter', 55);
+  }
+  const counter = el.querySelector('[data-count-to]');
+  if (counter) animateCountUp(counter);
+}
+
+function closeDialogSmooth(dialog, onClosed) {
+  if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+  const finish = () => {
+    dialog.classList.remove('is-closing');
+    if (dialog.open) dialog.close();
+    onClosed?.();
+  };
+  if (prefersReducedMotion()) {
+    finish();
+    return;
+  }
+  dialog.classList.add('is-closing');
+  let done = false;
+  const onceFinish = () => {
+    if (done) return;
+    done = true;
+    finish();
+  };
+  dialog.addEventListener('animationend', e => {
+    if (e.target === dialog) onceFinish();
+  }, { once: true });
+  setTimeout(onceFinish, 230);
+}
+window.closeCertModal = () => closeDialogSmooth($('#cert-modal'));
+
 function initIntersectionObserver(){
   observerInstance?.disconnect();
-  observerInstance = new IntersectionObserver(es => es.forEach(e => {
-    if(e.isIntersecting) e.target.classList.add('revealed');
-  }), { threshold: 0.05 });
-  $$('.reveal').forEach(el => observerInstance.observe(el));
+  const els = $$('.reveal');
+  if (!els.length) return;
+  if (prefersReducedMotion()) {
+    els.forEach(el => {
+      el.classList.add('revealed');
+      const counter = el.querySelector('[data-count-to]');
+      if (counter) animateCountUp(counter);
+    });
+    return;
+  }
+  const thresholdY = window.innerHeight * 0.92;
+  const belowFold = [];
+  els.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < thresholdY) {
+      requestAnimationFrame(() => {
+        el.classList.add('revealed');
+        onElementRevealed(el);
+      });
+    } else {
+      belowFold.push(el);
+    }
+  });
+  observerInstance = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
+      entry.target.classList.add('revealed');
+      onElementRevealed(entry.target);
+      observerInstance.unobserve(entry.target);
+    }
+  }), { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+  belowFold.forEach(el => observerInstance.observe(el));
 }
 
 function initTVKeyboardNavigation(){
@@ -1579,19 +1943,33 @@ function initTVKeyboardNavigation(){
     const searchBox = $('.search-box');
 
     if (e.key === 'Escape') {
+      const lightbox = $('#study-lightbox');
+      if (lightbox && !lightbox.hidden) {
+        closeStudyLightbox();
+        e.preventDefault();
+        return;
+      }
       if (dialog && dialog.open) {
-        dialog.close();
-        clearParam('project');
-        dismissCardFocus();
-        setTimeout(dismissCardFocus, 25);
+        closeDialogSmooth(dialog, () => {
+          clearParam('project');
+          dismissCardFocus();
+          setTimeout(dismissCardFocus, 25);
+        });
         e.preventDefault();
         return;
       }
       if (artDialog && artDialog.open) {
-        artDialog.close();
-        clearParam('article');
-        dismissCardFocus();
-        setTimeout(dismissCardFocus, 25);
+        closeDialogSmooth(artDialog, () => {
+          clearParam('article');
+          dismissCardFocus();
+          setTimeout(dismissCardFocus, 25);
+        });
+        e.preventDefault();
+        return;
+      }
+      const certDialog = $('#cert-modal');
+      if (certDialog && certDialog.open) {
+        closeDialogSmooth(certDialog);
         e.preventDefault();
         return;
       }
@@ -1640,6 +2018,17 @@ function initTVKeyboardNavigation(){
     }
 
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+      const lightbox = $('#study-lightbox');
+      if (lightbox && !lightbox.hidden) {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          openStudyLightbox((activeLightboxIdx + 1) % designArchiveStudies.length);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          openStudyLightbox((activeLightboxIdx - 1 + designArchiveStudies.length) % designArchiveStudies.length);
+        }
+        return;
+      }
       const items = getFocusableElements();
       if (!items.length) return;
 
@@ -1692,7 +2081,8 @@ function initTVKeyboardNavigation(){
       if (active?.classList.contains('title-card')) {
         e.preventDefault();
         const p = projects.find(x => x.id === active.dataset.project);
-        if (p?.repo) window.open(p.repo, '_blank', 'noopener,noreferrer');
+        if (p?.hasCollection) openDetails(p.id);
+        else if (p?.repo) window.open(p.repo, '_blank', 'noopener,noreferrer');
       } else if (active?.classList.contains('project-catalog-card') || active?.classList.contains('deck-card')) {
         e.preventDefault();
         openDetails(active.dataset.project);
@@ -1732,7 +2122,52 @@ function initTVKeyboardNavigation(){
 
 function setup(){
   const navEl = $('.netflix-nav');
-  window.addEventListener('scroll', () => navEl?.classList.toggle('scrolled', scrollY > 40));
+  let scrollTicking = false;
+  const updateScrollUI = () => {
+    scrollTicking = false;
+    navEl?.classList.toggle('scrolled', scrollY > 40);
+    const pending = $$('.reveal:not(.revealed)');
+    if (!pending.length) return;
+    const cutoff = window.innerHeight * 0.94;
+    pending.forEach(el => {
+      if (el.getBoundingClientRect().top < cutoff) {
+        el.classList.add('revealed');
+        onElementRevealed(el);
+        observerInstance?.unobserve(el);
+      }
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  // Delegated cursor spotlight sheen on interactive cards (rAF-coalesced)
+  if (window.matchMedia?.('(hover: hover)').matches && !prefersReducedMotion()) {
+    let sheenRaf = 0;
+    let sheenTarget = null;
+    let sheenX = 0;
+    let sheenY = 0;
+    document.addEventListener('pointermove', e => {
+      const cardEl = e.target.closest?.('.project-catalog-card, .article-card, .achievement-row article, .list-item-card');
+      if (!cardEl) return;
+      sheenTarget = cardEl;
+      sheenX = e.clientX;
+      sheenY = e.clientY;
+      if (!sheenRaf) {
+        sheenRaf = requestAnimationFrame(() => {
+          sheenRaf = 0;
+          if (!sheenTarget) return;
+          const rect = sheenTarget.getBoundingClientRect();
+          sheenTarget.style.setProperty('--mx', `${Math.round(sheenX - rect.left)}px`);
+          sheenTarget.style.setProperty('--my', `${Math.round(sheenY - rect.top)}px`);
+        });
+      }
+    }, { passive: true });
+  }
 
   $('.mobile-toggle')?.addEventListener('click', () => $('.mobile-drawer')?.classList.add('open'));
   $('.drawer-close')?.addEventListener('click', () => $('.mobile-drawer')?.classList.remove('open'));
@@ -1895,7 +2330,7 @@ function setup(){
       `;
     }
 
-    iconify();
+    iconify(searchDropdown);
 
     $$('.search-drop-item[data-project-id]', searchDropdown).forEach(el => {
       el.addEventListener('click', () => {
@@ -2022,7 +2457,7 @@ function setup(){
             <button class="play-btn clear-search-btn" id="empty-clear-search-btn"><i data-lucide="rotate-ccw"></i> Clear Search</button>
           </div>
         `;
-        iconify();
+        iconify(emptyState);
         $('#empty-clear-search-btn')?.addEventListener('click', () => {
           resetSearch();
           searchInput?.focus();
@@ -2129,14 +2564,17 @@ function setup(){
       if (mode === 'deck') {
         catalog.innerHTML = renderDeckView(projects);
         bindDeckInteractions();
+        staggerStageItems(catalog, '.deck-card', 'deck-item-enter', 65, 'plate-sheen-play');
       } else if (mode === 'list') {
         catalog.innerHTML = `<div class="project-grid list-mode">${projects.map(p => listCard(p)).join('')}</div>`;
+        staggerStageItems(catalog, '.list-item-card', 'stage-item-enter', 55);
       } else {
         catalog.innerHTML = `<div class="project-grid">${projects.map(p => projectCatalogCard(p)).join('')}</div>`;
+        staggerStageItems(catalog, '.project-catalog-card', 'stage-item-enter', 55);
       }
     }
     bindRailInteractions();
-    iconify();
+    if (catalog) iconify(catalog);
     initIntersectionObserver?.();
   };
 
@@ -2146,6 +2584,9 @@ function setup(){
 
   if ($('#fanned-deck-track')) {
     bindDeckInteractions();
+    staggerStageItems(catalog, '.deck-card', 'deck-item-enter', 65, 'plate-sheen-play');
+  } else if (catalog) {
+    staggerStageItems(catalog, '.project-catalog-card, .list-item-card', 'stage-item-enter', 55);
   }
 
   // Sound Toggle on Profile Screen
@@ -2153,8 +2594,10 @@ function setup(){
     soundEnabled = !soundEnabled;
     localStorage.setItem('az-sound', soundEnabled ? 'true' : 'false');
     const btn = $('#sound-toggle');
-    if (btn) btn.innerHTML = `<i data-lucide="${soundEnabled?'volume-2':'volume-x'}"></i> Sound ${soundEnabled?'on':'off'}`;
-    iconify();
+    if (btn) {
+      btn.innerHTML = `<i data-lucide="${soundEnabled?'volume-2':'volume-x'}"></i> Sound ${soundEnabled?'on':'off'}`;
+      iconify(btn);
+    }
   });
 
   // 1-Click Copy Email on Contact Page
@@ -2181,6 +2624,7 @@ function setup(){
     if (savedProfile) {
       gate.remove();
       applyProfileUI(savedProfile);
+      triggerHeroReveal();
     } else {
       $$('.viewer', gate).forEach(v => v.addEventListener('click', () => {
         const selected = v.dataset.profile;
@@ -2198,6 +2642,7 @@ function setup(){
         setTimeout(() => {
           gate.classList.add('profile-exit');
           applyProfileUI(selected);
+          triggerHeroReveal();
           if (pageName === 'home') document.title = 'Home - Abdullah Zafar';
         }, 1250);
 
@@ -2208,6 +2653,8 @@ function setup(){
         showToast('Select any persona above to customize the billboard focus, project ordering, and tone.');
       });
     }
+  } else {
+    triggerHeroReveal();
   }
 
   $$('.profile-menu').forEach(btn => btn.addEventListener('click', () => {
@@ -2225,40 +2672,44 @@ function setup(){
   document.addEventListener('click', handleOutsideDismiss);
 
   const dialog = $('#details-modal');
-  $('.modal-close')?.addEventListener('click', () => {
-    dialog?.close();
+  const closeProjectDialog = () => closeDialogSmooth(dialog, () => {
     clearParam('project');
     dismissCardFocus();
     setTimeout(dismissCardFocus, 30);
   });
+  $('#details-modal .modal-close')?.addEventListener('click', closeProjectDialog);
   dialog?.addEventListener('click', e => {
-    if (e.target === dialog) {
-      dialog.close();
-      clearParam('project');
-      dismissCardFocus();
-      setTimeout(dismissCardFocus, 30);
+    if (e.target === dialog) closeProjectDialog();
+  });
+  dialog?.addEventListener('cancel', e => {
+    e.preventDefault();
+    const lightbox = $('#study-lightbox');
+    if (lightbox && !lightbox.hidden) {
+      closeStudyLightbox();
+      return;
     }
+    closeProjectDialog();
   });
   dialog?.addEventListener('close', () => {
+    closeStudyLightbox();
     clearParam('project');
     dismissCardFocus();
     setTimeout(dismissCardFocus, 30);
   });
 
   const artDialog = $('#article-modal');
-  $('.article-reader-modal .modal-close')?.addEventListener('click', () => {
-    artDialog?.close();
+  const closeArticleDialog = () => closeDialogSmooth(artDialog, () => {
     clearParam('article');
     dismissCardFocus();
     setTimeout(dismissCardFocus, 30);
   });
+  $('.article-reader-modal .modal-close')?.addEventListener('click', closeArticleDialog);
   artDialog?.addEventListener('click', e => {
-    if (e.target === artDialog) {
-      artDialog.close();
-      clearParam('article');
-      dismissCardFocus();
-      setTimeout(dismissCardFocus, 30);
-    }
+    if (e.target === artDialog) closeArticleDialog();
+  });
+  artDialog?.addEventListener('cancel', e => {
+    e.preventDefault();
+    closeArticleDialog();
   });
   artDialog?.addEventListener('close', () => {
     clearParam('article');
@@ -2277,8 +2728,13 @@ function setup(){
       cards.forEach(c => {
         const match = cat === 'All' || c.dataset.category === cat;
         c.hidden = !match;
-        if (match) visibleCount++;
+        if (match) {
+          c.classList.add('revealed');
+          visibleCount++;
+        }
       });
+      const grid = $('#articles-grid');
+      staggerStageItems(grid, '.article-card', 'stage-item-enter', 35);
       const countEl = $('#article-count-display');
       if (countEl) countEl.textContent = visibleCount;
     });
@@ -2312,20 +2768,51 @@ function setup(){
   // Article Modal Reading Progress
   const artModal = $('#article-modal');
   const fill = $('#article-progress-fill');
+  let artScrollRaf = 0;
   artModal?.addEventListener('scroll', () => {
-    const scrollTop = artModal.scrollTop;
-    const scrollHeight = artModal.scrollHeight - artModal.clientHeight;
-    const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-    if (fill) fill.style.width = `${progress}%`;
-  });
+    if (artScrollRaf) return;
+    artScrollRaf = requestAnimationFrame(() => {
+      artScrollRaf = 0;
+      const scrollTop = artModal.scrollTop;
+      const scrollHeight = artModal.scrollHeight - artModal.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      if (fill) fill.style.width = `${progress}%`;
+    });
+  }, { passive: true });
 
   $('.tv-hint-close')?.addEventListener('click', () => $('#tv-hint')?.remove());
 
   initIntersectionObserver();
 
+  // Pause off-screen or hidden-tab background videos and continuous marquees
+  const mediaObserver = window.IntersectionObserver ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const el = entry.target;
+      if (el.tagName === 'VIDEO') {
+        if (entry.isIntersecting && !document.hidden) {
+          el.play().catch(() => {});
+        } else {
+          el.pause();
+        }
+      } else {
+        el.classList.toggle('is-offscreen', !entry.isIntersecting);
+      }
+    });
+  }, { rootMargin: '120px 0px' }) : null;
+
   $$('.billboard-video').forEach(v => {
     v.muted = true;
     v.play().catch(() => {});
+    mediaObserver?.observe(v);
+  });
+  $$('.skills-marquee-container').forEach(m => mediaObserver?.observe(m));
+
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('tab-hidden', document.hidden);
+    $$('.billboard-video').forEach(v => {
+      if (document.hidden) v.pause();
+      else v.play().catch(() => {});
+    });
   });
 
   // Experience Episode Interactive Feedback & Certificate Viewer
@@ -2348,7 +2835,11 @@ function setup(){
   const certModalEl = $('#cert-modal');
   if (certModalEl) {
     certModalEl.addEventListener('click', e => {
-      if (e.target === certModalEl) certModalEl.close();
+      if (e.target === certModalEl) closeDialogSmooth(certModalEl);
+    });
+    certModalEl.addEventListener('cancel', e => {
+      e.preventDefault();
+      closeDialogSmooth(certModalEl);
     });
     certModalEl.addEventListener('close', () => {
       dismissCardFocus();
@@ -2377,7 +2868,7 @@ function setup(){
     if (submitBtn) {
       submitBtn.innerHTML = `<i data-lucide="loader-2" class="spin"></i> Transmitting...`;
       submitBtn.disabled = true;
-      iconify();
+      iconify(submitBtn);
     }
 
     try {
@@ -2407,7 +2898,7 @@ function setup(){
       if (submitBtn) {
         submitBtn.innerHTML = origHtml;
         submitBtn.disabled = false;
-        iconify();
+        iconify(submitBtn);
       }
     }
   });
@@ -2458,7 +2949,7 @@ function showToast(msg) {
     document.body.appendChild(toast);
   }
   toast.innerHTML = `<i data-lucide="check-circle-2"></i> <span>${msg}</span>`;
-  iconify();
+  iconify(toast);
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 4000);
 }
@@ -2510,10 +3001,10 @@ function openArticle(id){
       if (navigator.clipboard) {
         navigator.clipboard.writeText(codeText).then(() => {
           copyBtn.innerHTML = `<i data-lucide="check"></i> Copied!`;
-          iconify();
+          iconify(copyBtn);
           setTimeout(() => {
             copyBtn.innerHTML = `<i data-lucide="copy"></i> Copy`;
-            iconify();
+            iconify(copyBtn);
           }, 2000);
         });
       }
@@ -2536,8 +3027,188 @@ function openArticle(id){
     });
   }
 
-  iconify();
+  iconify(d);
   d.showModal();
+}
+
+function buildStudyTile(study, index){
+  const [brand, category, folder, hexes] = study;
+  const imgUrl = `${ARCHIVE_THUMB_BASE}${folder}.webp`;
+  const numLabel = String(index + 1).padStart(2, '0');
+  return `<button type="button" class="study-tile" data-study-index="${index}" aria-label="Preview ${brand} — ${category}">
+    <div class="study-thumb">
+      <img src="${imgUrl}" alt="${brand} ${category} hero design" width="640" height="400" loading="lazy" decoding="async">
+      <span class="study-index">${numLabel}</span>
+    </div>
+    <div class="study-foot">
+      <div class="study-copy">
+        <strong>${brand}</strong>
+        <span>${category}</span>
+      </div>
+      <span class="study-swatches" aria-hidden="true">
+        ${hexes.map(h => `<i style="background:${h}"></i>`).join('')}
+      </span>
+    </div>
+  </button>`;
+}
+
+function updateArchiveLoadControls(){
+  const total = designArchiveStudies.length;
+  const countEl = $('#archive-shown-count');
+  if (countEl) countEl.textContent = `Showing ${archiveVisibleCount} of ${total}`;
+  const fillEl = $('#archive-progress-fill');
+  if (fillEl) fillEl.style.width = `${(archiveVisibleCount / total) * 100}%`;
+
+  const btn = $('#archive-load-more-btn');
+  const doneEl = $('#archive-all-loaded');
+  const remaining = total - archiveVisibleCount;
+  if (remaining <= 0) {
+    if (btn) btn.hidden = true;
+    if (doneEl) doneEl.hidden = false;
+  } else {
+    const nextBatch = Math.min(ARCHIVE_BATCH_SIZE, remaining);
+    if (btn) {
+      btn.hidden = false;
+      btn.innerHTML = `<i data-lucide="plus"></i> Load ${nextBatch === 1 ? 'Final Design' : `${nextBatch} More Designs`} <span class="load-more-rem">(${remaining} left)</span>`;
+    }
+    if (doneEl) doneEl.hidden = true;
+    if (btn) iconify(btn);
+  }
+}
+
+function appendArchiveStudies(count){
+  const grid = $('#archive-studies-grid');
+  if (!grid) return;
+  const start = archiveVisibleCount;
+  const end = Math.min(start + count, designArchiveStudies.length);
+  if (start >= end) return;
+
+  const frag = document.createElement('div');
+  frag.innerHTML = designArchiveStudies
+    .slice(start, end)
+    .map((study, offset) => buildStudyTile(study, start + offset))
+    .join('');
+
+  while (frag.firstElementChild) {
+    const tile = frag.firstElementChild;
+    tile.addEventListener('click', () => {
+      openStudyLightbox(Number(tile.dataset.studyIndex));
+    });
+    grid.appendChild(tile);
+  }
+
+  archiveVisibleCount = end;
+  updateArchiveLoadControls();
+}
+
+function openStudyLightbox(index){
+  const lb = $('#study-lightbox');
+  const study = designArchiveStudies[index];
+  if (!lb || !study) return;
+  activeLightboxIdx = index;
+  const [brand, category, folder, hexes] = study;
+  const total = designArchiveStudies.length;
+  const imgUrl = `${ARCHIVE_FULL_BASE}${folder}.webp`;
+  const folderUrl = `${ARCHIVE_REPO_BASE}${folder}`;
+  const numLabel = `${String(index + 1).padStart(2, '0')} / ${total}`;
+
+  const nextFolder = designArchiveStudies[(index + 1) % total][2];
+  const prevFolder = designArchiveStudies[(index - 1 + total) % total][2];
+  new Image().src = `${ARCHIVE_FULL_BASE}${nextFolder}.webp`;
+  new Image().src = `${ARCHIVE_FULL_BASE}${prevFolder}.webp`;
+
+  lb.hidden = false;
+  lb.innerHTML = `
+    <div class="study-lightbox-panel">
+      <div class="study-lightbox-head">
+        <div class="study-lightbox-title">
+          <span class="study-lightbox-num">${numLabel}</span>
+          <div>
+            <h3>${brand}</h3>
+            <p>${category}</p>
+          </div>
+        </div>
+        <div class="study-lightbox-actions">
+          <div class="study-lightbox-palette" aria-label="Color palette">
+            ${hexes.map(h => `<span><i style="background:${h}"></i>${h}</span>`).join('')}
+          </div>
+          <a href="${folderUrl}" target="_blank" rel="noopener noreferrer" class="info-btn study-gh-btn">
+            <i data-lucide="github"></i> View Code
+          </a>
+          <button type="button" class="study-lb-close" id="study-lb-close" aria-label="Close preview">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="study-lightbox-stage">
+        <button type="button" class="study-lb-nav prev" id="study-lb-prev" aria-label="Previous design">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <div class="study-lightbox-frame">
+          <img src="${imgUrl}" alt="${brand} — ${category} desktop preview">
+        </div>
+        <button type="button" class="study-lb-nav next" id="study-lb-next" aria-label="Next design">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  `;
+  iconify(lb);
+
+  $('#study-lb-close', lb)?.addEventListener('click', closeStudyLightbox);
+  $('#study-lb-prev', lb)?.addEventListener('click', () => {
+    openStudyLightbox((activeLightboxIdx - 1 + total) % total);
+  });
+  $('#study-lb-next', lb)?.addEventListener('click', () => {
+    openStudyLightbox((activeLightboxIdx + 1) % total);
+  });
+  lb.onclick = e => {
+    if (e.target === lb) closeStudyLightbox();
+  };
+  $('#study-lb-close', lb)?.focus();
+}
+
+function closeStudyLightbox(){
+  const lb = $('#study-lightbox');
+  if (!lb) return;
+  lb.hidden = true;
+  lb.innerHTML = '';
+  activeLightboxIdx = -1;
+}
+
+function renderArchiveCollection(d, repoUrl){
+  const section = $('#modal-collection', d);
+  if (!section) return;
+  archiveVisibleCount = 0;
+  section.hidden = false;
+  section.innerHTML = `
+    <div class="collection-head">
+      <div>
+        <h3>Individual Designs</h3>
+        <p>Curated flagship sequence. Click any design to inspect full size or open its source folder.</p>
+      </div>
+      <span class="collection-counter" id="archive-shown-count">Showing 0 of ${designArchiveStudies.length}</span>
+    </div>
+    <div class="archive-studies-grid" id="archive-studies-grid"></div>
+    <div class="collection-footer">
+      <div class="collection-progress" aria-hidden="true">
+        <span id="archive-progress-fill"></span>
+      </div>
+      <div class="collection-footer-actions">
+        <button type="button" class="archive-load-more-btn" id="archive-load-more-btn"></button>
+        <span class="archive-all-loaded" id="archive-all-loaded" hidden>All ${designArchiveStudies.length} designs loaded</span>
+        <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="collection-repo-link">
+          Open full repository on GitHub <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  `;
+
+  appendArchiveStudies(ARCHIVE_BATCH_SIZE);
+
+  $('#archive-load-more-btn', section)?.addEventListener('click', () => {
+    appendArchiveStudies(ARCHIVE_BATCH_SIZE);
+  });
 }
 
 function openDetails(id){
@@ -2553,16 +3224,41 @@ function openDetails(id){
   url.searchParams.set('project', p.id);
   history.replaceState(null, '', url);
 
-  $('.modal-hero>img', d).src = p.image;
+  closeStudyLightbox();
+  d.scrollTop = 0;
+  d.classList.toggle('is-collection', !!p.hasCollection);
+
+  $('.modal-hero-media img', d).src = p.image;
+  $('.modal-hero-media img', d).alt = `${p.title} preview`;
   $('.modal-hero h2', d).textContent = p.title;
   $('.modal-match', d).textContent = `${p.match} Match · ${p.year} · ${p.runtime}`;
   $('.modal-desc', d).textContent = p.desc;
   $('.modal-stack', d).textContent = p.stack.join(', ');
-  $('.modal-actions', d).innerHTML = `
-    <a class="play-btn" target="_blank" href="${p.repo}"><i data-lucide="github"></i> View Repository</a>
-    ${p.demo ? `<a class="info-btn" target="_blank" href="${p.demo}"><i data-lucide="${p.demoIcon || 'external-link'}"></i> ${p.demoLabel || 'Live Demo'}</a>` : ''}
-    <button class="round secondary share-btn" id="modal-project-share-btn" title="Copy Project Link"><i data-lucide="share-2"></i></button>
-  `;
+  const genreEl = $('.modal-genre', d);
+  if (genreEl) genreEl.textContent = p.genre || 'AI Engineering';
+
+  if (p.hasCollection) {
+    $('.modal-actions', d).innerHTML = `
+      <button type="button" class="play-btn" id="modal-explore-studies-btn"><i data-lucide="layout-grid"></i> Explore ${designArchiveStudies.length} Designs</button>
+      <a class="info-btn" target="_blank" rel="noopener noreferrer" href="${p.repo}"><i data-lucide="github"></i> View Repository</a>
+      <button class="round secondary share-btn" id="modal-project-share-btn" title="Copy Project Link"><i data-lucide="share-2"></i></button>
+    `;
+    renderArchiveCollection(d, p.repo);
+    $('#modal-explore-studies-btn', d)?.addEventListener('click', () => {
+      $('#modal-collection', d)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  } else {
+    const col = $('#modal-collection', d);
+    if (col) {
+      col.hidden = true;
+      col.innerHTML = '';
+    }
+    $('.modal-actions', d).innerHTML = `
+      <a class="play-btn" target="_blank" rel="noopener noreferrer" href="${p.repo}"><i data-lucide="github"></i> View Repository</a>
+      ${p.demo ? `<a class="info-btn" target="_blank" rel="noopener noreferrer" href="${p.demo}"><i data-lucide="${p.demoIcon || 'external-link'}"></i> ${p.demoLabel || 'Live Demo'}</a>` : ''}
+      <button class="round secondary share-btn" id="modal-project-share-btn" title="Copy Project Link"><i data-lucide="share-2"></i></button>
+    `;
+  }
 
   $('#modal-project-share-btn')?.addEventListener('click', () => {
     const shareUrl = window.location.origin + window.location.pathname + '?project=' + p.id;
@@ -2573,8 +3269,8 @@ function openDetails(id){
     }
   });
 
-  iconify();
-  d.showModal();
+  iconify(d);
+  if (!d.open) d.showModal();
 }
 
 function openCertModal(url, title, subtitle){
@@ -2594,7 +3290,7 @@ function openCertModal(url, title, subtitle){
     dl.download = `Abdullah-Zafar-${filename}`;
   }
   if(fs && url) fs.href = url;
-  iconify();
+  iconify(d);
   d.showModal();
 }
 window.openCertModal = openCertModal;
